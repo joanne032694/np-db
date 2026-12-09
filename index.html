@@ -1,1 +1,1617 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>專責護理師人才技能盤點</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{
+  --bg:#f1f5f9; --card:#fff; --ink:#0f172a; --ink2:#475569; --ink3:#94a3b8; --line:#e2e8f0;
+  --brand:#6d28d9; --brand2:#7c3aed; --brandSoft:#f3e8ff; --navy:#1e1b4b;
+  --adv:#047857; --ind:#10b981; --lrn:#f59e0b; --none:#f1f5f9; --red:#dc2626; --orange:#ea580c;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+header{background:linear-gradient(90deg,#3b0764,#6d28d9);color:#fff;padding:14px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+header h1{font-size:18px;margin:0;font-weight:700;letter-spacing:.5px}
+header .meta{margin-left:auto;font-size:12px;opacity:.85;display:flex;gap:10px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:#94a3b8;display:inline-block}
+.dot.ok{background:#4ade80}.dot.warn{background:#fbbf24}
+nav{display:flex;gap:4px;padding:10px 22px 0;background:var(--bg);flex-wrap:wrap;position:sticky;top:52px;z-index:15}
+nav a{padding:9px 16px;border-radius:10px 10px 0 0;color:var(--ink2);text-decoration:none;font-weight:600;font-size:13.5px}
+nav a.on{background:#fff;color:var(--brand);box-shadow:0 -1px 0 var(--line) inset}
+main{max-width:1280px;margin:0 auto;padding:16px 22px 60px}
+.card{background:var(--card);border-radius:14px;box-shadow:0 1px 3px rgba(15,23,42,.06);padding:18px 20px;margin-bottom:16px;border:1px solid var(--line)}
+.card h2{font-size:15px;margin:0 0 4px}
+.sub{color:var(--ink2);font-size:12.5px;margin:0 0 12px;line-height:1.6}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi .l{font-size:12px;color:var(--ink2)}
+.kpi .v{font-size:26px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi .n{font-size:11.5px;color:var(--ink3);margin-top:2px}
+.kpi.alert .v{color:var(--red)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{background:#f8fafc;color:var(--ink2);font-weight:600;text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap;font-size:12.5px}
+td{padding:9px 10px;border-bottom:1px solid #f1f5f9;vertical-align:middle}
+tr:hover td{background:#fafaff}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.p-adv{background:#d1fae5;color:#065f46}.p-ind{background:#dcfce7;color:#15803d}.p-lrn{background:#fef3c7;color:#92400e}.p-none{background:#f1f5f9;color:#64748b}
+.p-red{background:#fee2e2;color:#b91c1c}.p-orange{background:#ffedd5;color:#c2410c}.p-gray{background:#f1f5f9;color:#64748b}
+.p-H{background:#ede9fe;color:#5b21b6}.p-M{background:#e0f2fe;color:#075985}.p-L{background:#f1f5f9;color:#64748b}
+.t1{background:#fef3c7;color:#b45309}.t2{background:#dbeafe;color:#1d4ed8}.t3{background:#dcfce7;color:#15803d}.t4{background:#ede9fe;color:#6d28d9}
+button,.btn{font:inherit;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;cursor:pointer;font-size:13px;color:var(--ink)}
+button:hover{border-color:#c4b5fd}
+.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.primary:hover{background:var(--brand2)}
+.danger{color:var(--red);border-color:#fecaca}
+.sm{padding:4px 9px;font-size:12px}
+input,select{font:inherit;border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13px;background:#fff}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.spacer{flex:1}
+.bar{height:8px;background:#f1f5f9;border-radius:99px;overflow:hidden;display:flex;min-width:120px}
+.bar i{display:block;height:100%}
+.matrix{width:auto}
+.matrix td,.matrix th{padding:0;border:1px solid #fff;text-align:center}
+.matrix th{padding:6px 4px;font-size:11.5px;writing-mode:vertical-rl;text-orientation:mixed;height:96px;vertical-align:bottom;background:#fff;border-bottom:1px solid var(--line)}
+.matrix th.nm,.matrix td.nm{writing-mode:horizontal-tb;text-align:left;padding:6px 10px;white-space:nowrap;position:sticky;left:0;background:#fff;z-index:2;min-width:110px;height:auto}
+.matrix td.c{width:46px;min-width:46px;height:34px;font-size:11.5px;font-weight:600;cursor:pointer}
+.matrix td.tot{padding:0 8px;font-size:12px;color:var(--ink2);background:#fff}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink2);align-items:center}
+.legend span i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-3px;margin-right:5px}
+.drop{border:2px dashed #c4b5fd;border-radius:14px;padding:30px;text-align:center;background:#faf5ff;cursor:pointer;transition:.15s}
+.drop.over{background:#ede9fe;border-color:var(--brand)}
+.drop b{display:block;font-size:15px;margin:6px 0 4px}
+.muted{color:var(--ink3)}
+.banner{border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:13px;line-height:1.6}
+.b-info{background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe}
+.b-warn{background:#fffbeb;color:#92400e;border:1px solid #fde68a}
+.b-err{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
+.modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:flex-start;justify-content:center;z-index:50;padding:30px 12px;overflow:auto}
+.modal-bg.on{display:flex}
+.modal{background:#fff;border-radius:16px;max-width:980px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.modal .mh{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;border-radius:16px 16px 0 0}
+.modal .mh h3{margin:0;font-size:16px}
+.modal .mb{padding:16px 20px 22px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.dcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.dcard h4{margin:0 0 6px;font-size:14px;display:flex;gap:8px;align-items:center}
+.dcard .facts{font-size:12px;color:var(--ink2);margin-bottom:8px;line-height:1.7}
+.proc{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:8px;align-items:center;font-size:12px;margin:5px 0}
+.proc .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.proc .pb{height:6px;background:#f1f5f9;border-radius:99px;overflow:hidden;margin-top:3px}
+.proc .pb i{display:block;height:100%;background:var(--lrn)}
+.proc .pb i.done{background:var(--ind)}
+.proc .ct{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2)}
+details summary{cursor:pointer;color:var(--brand);font-size:12.5px;margin-top:6px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#1e1b4b;color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;z-index:99;display:none;max-width:90vw}
+.strip{position:relative;height:16px;min-width:140px;background:linear-gradient(#e2e8f0,#e2e8f0) center/100% 1px no-repeat}
+.strip i{position:absolute;top:4px;width:8px;height:8px;border-radius:50%;background:var(--brand);opacity:.55;margin-left:-4px}
+.strip b{position:absolute;top:1px;width:2px;height:14px;background:#1e1b4b;margin-left:-1px}
+.reqlist{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin-top:8px}
+.reqlist label{display:flex;gap:8px;align-items:center;padding:4px 0;font-size:12.5px;border-bottom:1px dashed #f1f5f9}
+.reqlist label span.c{margin-left:auto;color:var(--ink3);font-variant-numeric:tabular-nums}
+.deptrow{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:10px}
+.deptrow .hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;cursor:pointer}
+.deptrow .chips{font-size:12px;color:var(--ink2);margin-top:6px;line-height:1.7}
+.hidden{display:none!important}
+a.lnk{color:var(--brand);cursor:pointer;text-decoration:none;font-weight:600}
+a.lnk:hover{text-decoration:underline}
+.roster{font-size:12.5px}
+.roster th,.roster td{padding:5px 6px}
+.roster th.grp{text-align:center;background:#ede9fe;color:#5b21b6;border-left:1px solid #fff}
+.roster th.cl{text-align:center;font-size:11.5px;white-space:nowrap}
+.roster td.mk{text-align:center;min-width:34px;cursor:pointer;font-weight:700;border:1px solid #f1f5f9;user-select:none}
+.roster td.mk:hover{outline:2px solid #c4b5fd}
+.mk.v{background:#d1fae5;color:#065f46}.mk.t{background:#fef3c7;color:#b45309}.mk.x{background:#fee2e2;color:#991b1b}
+.roster input.shift{width:60px;padding:3px 6px;font-size:12.5px}
+.roster tr.leave td{opacity:.55}
+.roster tr.foot td{background:#f8fafc;font-weight:600;text-align:center;font-size:12px}
+.seg{display:inline-flex;gap:2px}
+.lv{display:inline-block;min-width:26px;padding:2px 7px;border-radius:6px;font-weight:700;font-size:12px;text-align:center;white-space:nowrap}
+.pmgrid td.lvc{text-align:center;cursor:pointer;font-weight:700;font-size:12px;min-width:40px;border:1px solid #fff}
+.pmcard{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:16px;background:#fff}
+.pmcard h3{margin:0;font-size:17px}
+.pmcard table td,.pmcard table th{padding:6px 8px}
+.advice li{margin:3px 0;font-size:13px;line-height:1.6}
+@media print{body.print-pm #v-pm > .card{display:none!important}.pmcard{page-break-after:always;border:none;padding:0}.pmcard:last-child{page-break-after:auto}#v-pm .pmcard.hide-print{display:none!important}}
+.cmp{font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:1px}
+.subnav{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.subnav button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+@media print{header,nav,#banners,button,.noprint,.toast{display:none!important}body{background:#fff}main{max-width:none;padding:0}.card{border:none;box-shadow:none;padding:0}.roster input.shift{border:none}.tw{overflow:visible}}
+@media (max-width:700px){main{padding:12px}header{padding:12px}nav{top:auto;position:static;padding:8px 12px 0}nav a{padding:8px 10px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🩺 專責護理師人才技能盤點</h1>
+  <div class="meta"><span class="dot" id="connDot"></span><span id="connTxt">連線中…</span><span id="hdrCount"></span></div>
+</header>
+<nav id="nav">
+  <a href="#overview" data-v="overview">📊 盤點總覽</a>
+  <a href="#roster" data-v="roster">📋 能力盤點表</a>
+  <a href="#eval" data-v="eval">📝 自評／他評</a>
+  <a href="#pm" data-v="pm">🧩 個人能力矩陣</a>
+  <a href="#matrix" data-v="matrix">🗺 技能矩陣</a>
+  <a href="#days" data-v="days">⏱ 各科獨立天數</a>
+  <a href="#people" data-v="people">👤 人員</a>
+  <a href="#data" data-v="data">📂 資料與設定</a>
+</nav>
+<main>
+  <div id="banners"></div>
+  <section id="v-overview"></section>
+  <section id="v-roster" class="hidden"></section>
+  <section id="v-eval" class="hidden"></section>
+  <section id="v-pm" class="hidden"></section>
+  <section id="v-matrix" class="hidden"></section>
+  <section id="v-days" class="hidden"></section>
+  <section id="v-people" class="hidden"></section>
+  <section id="v-data" class="hidden"></section>
+</main>
+<div class="modal-bg" id="modalBg"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
 
+<script>
+"use strict";
+/* ---------- utilities ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtN = n => Number(n).toLocaleString("zh-TW");
+function toast(msg, ms = 2800){ const t = $("#toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(toast._t); toast._t = setTimeout(() => t.style.display = "none", ms); }
+const dInt = (y,m,d) => y*10000 + m*100 + d;
+const dStr = n => n ? `${Math.floor(n/10000)}-${String(Math.floor(n/100)%100).padStart(2,"0")}-${String(n%100).padStart(2,"0")}` : "—";
+const dUTC = n => Date.UTC(Math.floor(n/10000), Math.floor(n/100)%100 - 1, n%100);
+const dayDiff = (a,b) => Math.round((dUTC(b) - dUTC(a)) / 86400000);
+const median = arr => { if (!arr.length) return null; const s = [...arr].sort((a,b)=>a-b); const m = s.length>>1; return s.length%2 ? s[m] : Math.round((s[m-1]+s[m])/2); };
+function lowerBound(arr, x){ let lo=0, hi=arr.length; while(lo<hi){ const m=(lo+hi)>>1; if(arr[m]<x) lo=m+1; else hi=m; } return lo; }
+function upperBound(arr, x){ let lo=0, hi=arr.length; while(lo<hi){ const m=(lo+hi)>>1; if(arr[m]<=x) lo=m+1; else hi=m; } return lo; }
+function todayInt(){ const t = new Date(); return dInt(t.getFullYear(), t.getMonth()+1, t.getDate()); }
+function tenure(hire){
+  if (!hire) return null;
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(hire); if (!m) return null;
+  const t = new Date(); let months = (t.getFullYear()-+m[1])*12 + (t.getMonth()+1-+m[2]); if (t.getDate() < +m[3]) months--;
+  if (months < 0) months = 0;
+  return { months, label: `${Math.floor(months/12)}年${months%12}月` };
+}
+function tenureCls(months){ return months < 24 ? "t1" : months < 60 ? "t2" : months < 120 ? "t3" : "t4"; }
+
+/* ---------- date parsing (西元 / 民國 / Excel 序號) ---------- */
+function parseDate(v){
+  if (v === null || v === undefined || v === "") return null;
+  if (v instanceof Date && !isNaN(v)) return dInt(v.getFullYear(), v.getMonth()+1, v.getDate());
+  if (typeof v === "number"){
+    if (v > 19000000 && v < 30000000) return valid(Math.floor(v/10000), Math.floor(v/100)%100, Math.floor(v)%100);
+    if (v >= 800000 && v < 2000000){ const y = Math.floor(v/10000)+1911; return valid(y, Math.floor(v/100)%100, Math.floor(v)%100); }
+    if (v > 20000 && v < 80000){ const ms = Math.round((v - 25569) * 86400000); const d = new Date(ms); return dInt(d.getUTCFullYear(), d.getUTCMonth()+1, d.getUTCDate()); }
+    return null;
+  }
+  let s = String(v).trim();
+  if (/^\d{7,8}$/.test(s)) return parseDate(Number(s));
+  const m = /(\d{2,4})\s*[\/\-.年]\s*(\d{1,2})\s*[\/\-.月]\s*(\d{1,2})/.exec(s);
+  if (m){ let y = +m[1]; if (y < 1911) y += 1911; return valid(y, +m[2], +m[3]); }
+  return null;
+  function valid(y,mo,d){ return (y>1990 && y<2100 && mo>=1 && mo<=12 && d>=1 && d<=31) ? dInt(y,mo,d) : null; }
+}
+function splitNames(v){ return splitPeople(v).map(x => x.name); }
+function splitPeople(v){
+  if (v === null || v === undefined) return [];
+  const out = [];
+  for (let tok of String(v).split(/[,，、\/;；\n\r+＋]+/)){
+    tok = tok.trim(); if (!tok) continue;
+    let eid = "";
+    let m = /^([A-Za-z]?\d{3,})\s*[-－_—:：\s]\s*(.+)$/.exec(tok);      // 12822-劉坤周
+    if (m){ eid = m[1]; tok = m[2]; }
+    else if ((m = /^(.+?)\s*[(（\[]\s*([A-Za-z]?\d{3,})\s*[)）\]]$/.exec(tok))){ tok = m[1]; eid = m[2]; }   // 劉坤周(12822)
+    for (const part of tok.split(/\s+/)){
+      const name = part.replace(/[0-9０-９()（）\[\]【】#＃:：*＊\-－_—]/g, "").trim();
+      if (name.length >= 2 && !/^(無|NA|N\/A|nil|null)$/i.test(name)) out.push({ name, eid });
+    }
+  }
+  return out;
+}
+
+/* ---------- state ---------- */
+const DEFAULTS = { thr: 3, high: 70, mid: 90, minCases: 20, req: {}, exclude: ["眼科","產房"] };
+/* 能力盤點表欄位：grad = 算入畢業科別/進度（不含 Heart 與達文西），duty = 值班科 */
+const COLS = [
+  { k: "GS",    label: "GS",       g: "大外科",   dept: "一般外科",     grad: 1, duty: 1 },
+  { k: "CRS",   label: "CRS",      g: "大外科",   dept: "直腸外科",     grad: 1, duty: 1 },
+  { k: "CS",    label: "CS",       g: "大外科",   dept: "胸腔外科",     grad: 1, duty: 1 },
+  { k: "BS",    label: "乳外",     g: "大外科",   dept: "乳房外科",     grad: 1, duty: 0 },
+  { k: "NS",    label: "NS",       g: "NS",       dept: "神經外科",     grad: 1, duty: 1 },
+  { k: "Ortho", label: "Ortho",    g: "Ortho",    dept: "骨科",         grad: 1, duty: 1 },
+  { k: "GU",    label: "GU",       g: "GU",       dept: "泌尿科",       grad: 1, duty: 1 },
+  { k: "GYN",   label: "婦科手術", g: "GYN",      dept: "婦產科",       grad: 1, duty: 1 },
+  { k: "CSec",  label: "C/S",      g: "GYN",      dept: "婦產科",       grad: 1, duty: 1 },
+  { k: "PS",    label: "PS",       g: "PS",       dept: "整型外科",     grad: 1, duty: 0 },
+  { k: "OS",    label: "OS",       g: "OS",       dept: "口腔外科",     grad: 1, duty: 0 },
+  { k: "Ped",   label: "小兒外科", g: "小兒外科", dept: "小兒外科",     grad: 1, duty: 0 },
+  { k: "PV",    label: "周邊血管", g: "CVS",      dept: "心臟血管外科", grad: 1, duty: 1 },
+  { k: "Heart", label: "Heart",    g: "CVS",      dept: null,           grad: 0, duty: 0 },
+  { k: "DVC",   label: "達文西",   g: "達文西",   dept: null,           grad: 0, duty: 0 }
+];
+const GRAD_N = COLS.filter(c => c.grad).length, DUTY_N = COLS.filter(c => c.duty).length;
+const COLBY = Object.fromEntries(COLS.map(c => [c.k, c]));
+/* 自評／他評表的欄位，以及對應到盤點表的哪幾欄 */
+const EVAL_COLS = [
+  { k: "一般外科", cols: ["GS"] }, { k: "胸腔外科", cols: ["CS"] }, { k: "直腸外科", cols: ["CRS"] }, { k: "乳房外科", cols: ["BS"] },
+  { k: "婦產科", cols: ["GYN","CSec"] }, { k: "骨科", cols: ["Ortho"] }, { k: "泌尿科", cols: ["GU"] }, { k: "神經外科", cols: ["NS"] },
+  { k: "口外", cols: ["OS"] }, { k: "整外", cols: ["PS"] }, { k: "心外", cols: ["PV"] }, { k: "達文西", cols: ["DVC"] }, { k: "open heart", cols: ["Heart"] }
+];
+function emptyRoster(){ return { quota: 21, people: {}, selfDate: "", peerDate: "" }; }
+function normMark(v){
+  const t = String(v ?? "").trim();
+  if (!t) return "";
+  if (/^[vV✓✔○〇oO]$/.test(t)) return "V";
+  if (/^[▲△▴]$/.test(t)) return "▲";
+  if (/^[xX✗✘╳]$/.test(t)) return "X";
+  return t.slice(0, 6);
+}
+const pct = x => Math.round(x * 100) + "%";
+function isPT(r){ return /PT|兼職/i.test(r.shift || ""); }
+function isActive(r){ return !r.leave && !isPT(r); }
+function rowStats(r){
+  const c = r.cols || {};
+  const g = COLS.filter(x => x.grad && c[x.k] === "V").length, d = COLS.filter(x => x.duty && c[x.k] === "V").length;
+  return { grad: g, prog: g / GRAD_N, duty: d / DUTY_N };
+}
+function rosterSorted(){
+  return Object.entries(S.roster.people || {}).map(([key, r]) => ({ key, ...r }))
+    .sort((a,b) => (!!a.leave - !!b.leave) || (a.order ?? 999) - (b.order ?? 999) || String(a.name).localeCompare(String(b.name), "zh-Hant"));
+}
+function deptRosterStatus(r, dept){
+  const cs = COLS.filter(c => c.dept === dept); if (!cs.length) return "nomap"; if (!r) return "out";
+  const v = cs.map(c => (r.cols || {})[c.k] || "");
+  if (v.every(x => x === "V")) return "ind";
+  if (v.some(x => x === "V" || x === "▲")) return "trn";
+  return "untr";
+}
+function leaderEval(r, ec){
+  const v = ec.cols.map(k => (r.cols || {})[k] || "");
+  if (v.every(x => x === "V")) return "V";
+  if (v.some(x => x === "V" || x === "▲")) return "▲";
+  return "";
+}
+function isExcluded(dept){ const ex = Array.isArray(S.settings.exclude) ? S.settings.exclude : DEFAULTS.exclude; return ex.some(k => k && String(dept).includes(k)); }
+const S = {
+  db: null, dbState: "connecting", canWrite: true,
+  imports: [], chunks: {}, staff: {}, settings: { ...DEFAULTS }, judg: {}, roster: emptyRoster(),
+  demo: false, memImports: [], memChunks: {},
+  view: "overview", model: null,
+  ui: { matrixMode: "level", matrixSort: "count", peopleSort: "count", search: "", showHidden: false, daysDeptSort: "median", pending: [], openDept: null }
+};
+
+/* ---------- records ---------- */
+const cleanCache = new WeakMap();
+function allRecords(){
+  const imps = S.demo ? S.memImports : S.imports.concat(S.memImports);
+  const chunks = S.demo ? S.memChunks : Object.assign({}, S.chunks, S.memChunks);
+  const ok = new Set(imps.map(i => i.id));
+  const out = [];
+  for (const id in chunks){
+    const c = chunks[id]; if (!c || !ok.has(c.imp)) continue;
+    let nm = cleanCache.get(c); if (!nm){ nm = c.names.map(cleanNp); cleanCache.set(c, nm); }
+    for (const r of c.rows) out.push({ d: r[0], dept: c.depts[r[1]], proc: c.procs[r[2]], np: nm[r[3]] });
+  }
+  return { rows: out, imports: imps };
+}
+function cleanNp(n){ return String(n || "").replace(/^[\s\-－_—]+/, "").trim() || String(n || ""); }
+function staffByName(){
+  const m = {}; for (const id in S.staff){ const s = S.staff[id]; if (s && s.name) m[s.name] = { ...s, _id: id }; } return m;
+}
+
+/* ---------- compute model ---------- */
+function compute(){
+  const all = allRecords(); const imports = all.imports;
+  const excludedDepts = {}; const rows = [];
+  const removed = new Set(S.settings.removed || []);
+  for (const r of all.rows){ if (removed.has(r.np)) continue; if (isExcluded(r.dept)) excludedDepts[r.dept] = (excludedDepts[r.dept]||0) + 1; else rows.push(r); }
+  const st = S.settings; const thr = Math.max(1, +st.thr || 3);
+  const deptMap = new Map(); const npMap = new Map();
+  let minD = Infinity, maxD = 0;
+  for (const r of rows){
+    if (r.d){ if (r.d < minD) minD = r.d; if (r.d > maxD) maxD = r.d; }
+    let dm = deptMap.get(r.dept); if (!dm){ dm = { name: r.dept, total: 0, procs: new Map(), nps: new Set() }; deptMap.set(r.dept, dm); }
+    dm.total++; dm.procs.set(r.proc, (dm.procs.get(r.proc)||0)+1); dm.nps.add(r.np);
+    let nm = npMap.get(r.np); if (!nm){ nm = { name: r.np, rows: [], dates: new Set() }; npMap.set(r.np, nm); }
+    nm.rows.push(r); nm.dates.add(r.d);
+  }
+  // department tiers
+  const depts = [];
+  for (const dm of deptMap.values()){
+    const procs = [...dm.procs.entries()].map(([name,count]) => ({ name, count, share: count/dm.total })).sort((a,b)=>b.count-a.count || a.name.localeCompare(b.name));
+    let cum = 0, hN = 0;
+    for (const p of procs){
+      let t = cum*100 < st.high ? "H" : cum*100 < st.mid ? "M" : "L";
+      if (t === "H" && hN >= 10) t = "M";
+      if (t === "H") hN++;
+      p.tier = t; cum += p.share;
+    }
+    const custom = Array.isArray(st.req?.[dm.name]) ? st.req[dm.name].filter(n => dm.procs.has(n)) : null;
+    const req = custom && custom.length ? custom : procs.filter(p => p.tier === "H").map(p => p.name);
+    const reqSet = new Set(req);
+    const mid = procs.filter(p => p.tier !== "L" && !reqSet.has(p.name)).map(p => p.name);
+    depts.push({ name: dm.name, total: dm.total, procs, req, mid, custom: !!(custom && custom.length), npCount: dm.nps.size, eligible: dm.total >= (+st.minCases||0) });
+  }
+  depts.sort((a,b) => b.total - a.total);
+  const deptByName = Object.fromEntries(depts.map(d => [d.name, d]));
+  // people
+  const staff = staffByName();
+  const people = [];
+  const rIdx = { e: {}, n: {} };
+  for (const [k, r] of Object.entries(S.roster.people || {})){ if (r.eid) rIdx.e[r.eid] = k; if (r.name) rIdx.n[r.name] = k; }
+  const names = new Set([...npMap.keys(), ...Object.keys(staff)]);
+  for (const name of names){
+    if (removed.has(name)) continue;
+    const nm = npMap.get(name) || { name, rows: [], dates: new Set() };
+    const s = staff[name] || {};
+    const dates = [...nm.dates].filter(Boolean).sort((a,b)=>a-b);
+    const rowsBy = {};
+    for (const r of nm.rows.sort((a,b)=>a.d-b.d)) (rowsBy[r.dept] ||= []).push(r);
+    const skills = {};
+    for (const dname in rowsBy){
+      const dep = deptByName[dname]; const rs = rowsBy[dname];
+      const counts = {}; const reqSet = new Set(dep.req);
+      let remaining = dep.req.length, reach = null;
+      for (const r of rs){
+        const c = (counts[r.proc] = (counts[r.proc]||0) + 1);
+        if (c === thr && reqSet.has(r.proc)){ remaining--; if (remaining === 0 && reach === null) reach = r.d; }
+      }
+      const first = rs[0].d, last = rs[rs.length-1].d;
+      let progress = dep.req.length ? dep.req.reduce((a,p) => a + Math.min(counts[p]||0, thr), 0) / (thr*dep.req.length) : 0;
+      const adv = reach !== null && dep.mid.length > 0 && dep.mid.every(p => (counts[p]||0) >= thr);
+      const auto = reach !== null ? "ok" : "lrn";
+      const dated = first > 0 && reach !== null && reach > 0;
+      const dense = dated ? (upperBound(dates, reach) - lowerBound(dates, first)) : null;
+      const cal = dated ? dayDiff(first, reach) + 1 : null;
+      skills[dname] = { dept: dname, cases: rs.length, counts, first, last, reach, auto, adv, progress, dense, cal, days: new Set(rs.map(r=>r.d)).size };
+    }
+    let rk = (s.eid && rIdx.e[s.eid]) || rIdx.n[name] || null;
+    if (!rk && /\uFFFD|\?/.test(name)){
+      const re = new RegExp("^" + name.replace(/[.*+?^${}()|[\]\\]/g, m => m === "?" ? "." : "\\" + m).replace(/\uFFFD/g, ".") + "$", "u");
+      const hits = Object.keys(rIdx.n).filter(n => [...n].length === [...name].length && re.test(n));
+      if (hits.length === 1) rk = rIdx.n[hits[0]];
+    }
+    const rr = rk ? S.roster.people[rk] : null;
+    for (const dname in skills) skills[dname].status = deptRosterStatus(rr, dname);
+    const elig = Object.values(skills).filter(k => deptByName[k.dept].eligible);
+    people.push({
+      name, dname: rr?.name || name, rk, eid: s.eid || rr?.eid || "", hire: s.hire || "", hidden: !!s.hidden, staffId: s._id || null, manual: !!s._id,
+      skills, cases: nm.rows.length, workDays: dates.length, first: dates[0] || null, last: dates[dates.length-1] || null,
+      nInd: elig.filter(k => k.status === "ind").length, nTrn: elig.filter(k => k.status === "trn").length,
+      grad: rr ? rowStats(rr).grad : null,
+      tenure: tenure(s.hire)
+    });
+  }
+  const visible = people.filter(p => S.ui.showHidden || !p.hidden);
+  // dept stats
+  for (const d of depts){
+    const ks = visible.map(p => p.skills[d.name]).filter(Boolean);
+    d.mapped = COLS.some(c => c.dept === d.name);
+    d.nInd = ks.filter(k => k.status === "ind").length;
+    const dense = ks.filter(k => k.dense !== null).map(k => k.dense);
+    const cal = ks.filter(k => k.cal !== null).map(k => k.cal);
+    d.dense = dense; d.medDense = median(dense); d.minDense = dense.length ? Math.min(...dense) : null; d.maxDense = dense.length ? Math.max(...dense) : null; d.medCal = median(cal);
+    d.risk = null;
+  }
+  const byRk = {}; for (const p of people) if (p.rk) byRk[p.rk] = p;
+  S.model = { byRk, excludedDepts, rows: rows.length, imports, minD: maxD ? minD : null, maxD: maxD || null, depts, deptByName, people, visible, thr };
+}
+
+/* ---------- rendering ---------- */
+const STATUS = { ind: ["完訓 V", "p-ind"], trn: ["訓練中 ▲", "p-lrn"], untr: ["未訓練", "p-gray"], out: ["未列入盤點表", "p-none"], nomap: ["盤點表無此科", "p-none"] };
+function suggPill(k){ return k && k.cases ? (k.auto === "ok" ? `<span class="pill" style="border:1px dashed #10b981;color:#047857;background:#fff">手術紀錄：已達門檻</span>` : `<span class="pill" style="border:1px dashed #f59e0b;color:#92400e;background:#fff">手術紀錄：必訓 ${Math.round(k.progress*100)}%</span>`) : `<span class="pill p-gray">無手術紀錄</span>`; }
+function markBtns(kind, key, ck, val){
+  const a = `'${kind}','${esc(jsq(key))}','${ck}'`;
+  const b = (m, label, st) => `<button class="sm" style="${val===m?st:""}" onclick="setMark(${a},'${m}')">${label}</button>`;
+  return `<span class="seg">${b("V","V 完訓","background:#059669;border-color:#059669;color:#fff")}${b("▲","▲ 訓練中","background:#f59e0b;border-color:#f59e0b;color:#fff")}${b("","空白","background:#e2e8f0")}</span>`;
+}
+function mkCls(v){ return v === "V" ? "v" : v === "▲" ? "t" : v === "X" ? "x" : ""; }
+function pill(st){ const [t,c] = STATUS[st]; return `<span class="pill ${c}">${t}</span>`; }
+function tierPill(t){ return `<span class="pill p-${t}">${{H:"高頻 必訓",M:"中頻 進階",L:"低頻 選修"}[t]}</span>`; }
+function cellColor(st, k){
+  if (st === "ind") return ["#10b981","#fff"];
+  if (st === "trn") return ["#fcd34d","#78350f"];
+  if (st === "untr") return k && k.auto === "ok" ? ["#ecfdf5","#047857"] : ["#f1f5f9","#64748b"];
+  return k ? ["#fff","#64748b"] : ["#f8fafc","#cbd5e1"];
+}
+
+function render(){
+  compute();
+  renderHeader(); renderBanners();
+  const v = S.view;
+  for (const n of VIEWS) $("#v-"+n).classList.toggle("hidden", n !== v);
+  document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.dataset.v === v));
+  ({ overview: renderOverview, roster: renderRoster, eval: renderEval, pm: renderPM, matrix: renderMatrix, days: renderDays, people: renderPeople, data: renderData })[v]();
+}
+function renderHeader(){
+  const M = S.model;
+  const dot = $("#connDot"), txt = $("#connTxt");
+  dot.className = "dot " + (S.demo ? "warn" : S.dbState === "ok" ? "ok" : S.dbState === "connecting" ? "" : "warn");
+  txt.textContent = S.demo ? "範例資料模式" : S.dbState === "ok" ? "已連線・資料共用" : S.dbState === "connecting" ? "連線中…" : S.dbState === "local" ? "資料存在這台電腦" : "僅本機（未連線資料庫）";
+  const rl = rosterSorted(); $("#hdrCount").textContent = rl.length ? `盤點表 ${rl.filter(isActive).length} 人` : `${M.visible.length} 位專責`;
+}
+function renderBanners(){
+  const M = S.model; let h = "";
+  if (S.demo) h += `<div class="banner b-warn">👀 目前顯示的是<b>範例資料</b>（虛構人名與案例），只用來預覽功能，不會存檔。到「資料與設定」匯入真實手術資料後就會換成你的資料。 <button class="sm" onclick="exitDemo()">離開範例</button></div>`;
+  else if (S.dbState === "local" && !S.localOk) h += `<div class="banner b-warn">⚠️ 這個瀏覽器不允許存資料（可能是無痕模式），匯入的資料關掉頁面就會消失。</div>`;
+  else if (S.dbState === "off") h += `<div class="banner b-err">⚠️ 目前連不到共用資料庫，匯入的資料只在這次開啟時有效，關閉頁面就會消失。</div>`;
+  else if (S.dbState === "slow") h += `<div class="banner b-warn">資料庫還沒有回應，畫面上的資料可能不是最新的。</div>`;
+  if (!S.demo && !M.rows && S.dbState !== "connecting" && !["roster","eval","pm"].includes(S.view)) h += `<div class="banner b-info">還沒有資料。請到 <a class="lnk" onclick="go('data')">📂 資料與設定</a> 匯入手術資料（需含：科別名稱、主手術名稱、專責護理師欄位；有手術日期更好），或先 <a class="lnk" onclick="loadDemo()">載入範例資料</a> 看看效果。</div>`;
+  $("#banners").innerHTML = h;
+}
+
+function sysOk(p, c){
+  if (!p || !c.dept) return false;
+  const k = p.skills[c.dept]; const M = S.model;
+  if (!k || !M.deptByName[c.dept]?.eligible) return false;
+  if (c.k === "CSec"){ let n = 0; for (const pr in k.counts) if (/cesarean|剖腹|c\/s/i.test(pr)) n += k.counts[pr]; return n >= M.thr; }
+  return k.auto === "ok";
+}
+function renderOverview(){
+  const M = S.model; const el = $("#v-overview"); const R = S.roster;
+  const list = rosterSorted(); const act = list.filter(isActive);
+  let h = "";
+  if (!list.length){
+    h += `<div class="banner b-info">「可獨立」以你們的 <b>📋 能力盤點表</b> 為準。盤點表還是空的：到 <a class="lnk" onclick="go('roster')">📋 能力盤點表</a> 匯入你們的 Excel（人員科別科歷程及自評他評表），這裡就會出現各科完訓人數。</div>`;
+  } else {
+    const avgGrad = act.length ? act.reduce((a,r)=>a+rowStats(r).grad,0)/act.length : 0;
+    const dutyFull = act.filter(r => rowStats(r).duty >= 1).length;
+    const colStat = COLS.map(c => { const v = act.filter(r => (r.cols||{})[c.k] === "V").length, t = act.filter(r => (r.cols||{})[c.k] === "▲").length; return { c, v, t, u: act.length - v - t, sys: M.rows ? list.filter(r => !r.leave && sysOk(M.byRk[r.key], c)).length : null }; });
+    const risk0 = colStat.filter(x => x.c.grad && x.v === 0), risk1 = colStat.filter(x => x.c.grad && x.v === 1);
+    h += `<div class="kpis">
+      <div class="kpi"><div class="l">編制／現有</div><div class="v">${R.quota ?? "—"} / ${act.length}</div><div class="n">${R.quota ? `缺額 ${Math.max(0, R.quota - act.length)} 人・` : ""}兼職 ${list.filter(r=>isPT(r)&&!r.leave).length}・留停 ${list.filter(r=>r.leave).length}</div></div>
+      <div class="kpi"><div class="l">平均畢業科別</div><div class="v">${avgGrad.toFixed(1)}</div><div class="n">/ ${GRAD_N} 科（現有人員）</div></div>
+      <div class="kpi"><div class="l">值班科全數完訓</div><div class="v">${dutyFull}</div><div class="n">/ ${act.length} 人（${DUTY_N} 個值班科都 V）</div></div>
+      <div class="kpi ${risk0.length?"alert":""}"><div class="l">無人完訓的科</div><div class="v">${risk0.length}</div><div class="n">另有 ${risk1.length} 科只有 1 人完訓</div></div>
+    </div>`;
+    const maxN = Math.max(1, act.length);
+    h += `<div class="card"><h2>各科完訓人數（依能力盤點表）</h2><p class="sub">只算「現有」人員（不含兼職與留停）。V = 完訓、▲ = 訓練中。「手術紀錄達門檻」是系統依匯入的手術資料算的參考人數（該科必訓術式每項都跟過 ${M.thr} 次），和盤點表不一致時可以拿來檢查。</p>
+    <div class="tw"><table><thead><tr><th>科別</th><th class="num">完訓 V</th><th class="num">訓練中 ▲</th><th class="num">未訓練</th><th>完訓率</th><th class="num">手術紀錄達門檻</th><th>風險</th></tr></thead><tbody>`;
+    for (const x of colStat){
+      const w = n => (n/maxN*100).toFixed(1)+"%";
+      const risk = x.v === 0 ? '<span class="pill p-red">無人完訓</span>' : x.v === 1 ? '<span class="pill p-orange">單點依賴</span>' : '<span class="muted">—</span>';
+      h += `<tr><td><b>${esc(x.c.label)}</b> <span class="muted" style="font-size:11.5px">${esc(x.c.g !== x.c.label ? x.c.g : "")}${x.c.dept && x.c.dept !== x.c.label ? (x.c.g !== x.c.label ? "・" : "") + esc(x.c.dept) : ""}</span>${x.c.duty?' <span class="pill p-H" style="font-size:10.5px">值班科</span>':""}</td>
+        <td class="num"><b>${x.v}</b></td><td class="num">${x.t}</td><td class="num">${x.u}</td>
+        <td><div class="row" style="gap:6px;flex-wrap:nowrap"><div class="bar"><i style="width:${w(x.v)};background:var(--ind)"></i><i style="width:${w(x.t)};background:#fcd34d"></i></div>${act.length?pct(x.v/act.length):"—"}</div></td>
+        <td class="num">${x.sys === null || !x.c.dept ? '<span class="muted">—</span>' : x.sys}</td><td>${risk}</td></tr>`;
+    }
+    h += `</tbody></table></div></div>`;
+    // suggestions
+    const sug = [];
+    if (M.rows) for (const r of list) { if (r.leave) continue; const p = M.byRk[r.key]; for (const c of COLS) if ((r.cols||{})[c.k] !== "V" && sysOk(p, c)) sug.push({ r, c, p }); }
+    h += `<div class="card"><h2>手術紀錄已達門檻、但盤點表還不是 V</h2><p class="sub">系統只是提醒，要不要改成 V 由你們決定。按按鈕會直接改盤點表。</p>`;
+    if (!M.rows) h += `<p class="muted">匯入手術資料後，這裡會列出可以考慮更新的項目。</p>`;
+    else if (!sug.length) h += `<p class="muted">沒有需要檢查的項目 👍</p>`;
+    else {
+      h += `<div class="tw"><table><thead><tr><th>姓名</th><th>科別</th><th>盤點表目前</th><th class="num">該科案件</th><th>最近一次</th><th>更新盤點表</th></tr></thead><tbody>`;
+      for (const { r, c, p } of sug){
+        const k = p.skills[c.dept]; const cur = (r.cols||{})[c.k] || "";
+        h += `<tr><td><a class="lnk" onclick="openRosterPerson('${esc(jsq(r.key))}')">${esc(r.name)}</a></td><td>${esc(c.label)}${c.dept!==c.label?` <span class="muted">${esc(c.dept)}</span>`:""}</td><td>${cur?`<span class="pill ${cur==="▲"?"p-lrn":"p-gray"}">${esc(cur)}</span>`:'<span class="muted">空白</span>'}</td><td class="num">${k.cases}</td><td>${dStr(k.last)}</td><td>${markBtns("cols", r.key, c.k, cur)}</td></tr>`;
+      }
+      h += `</tbody></table></div>`;
+    }
+    h += `</div>`;
+  }
+  if (M.rows){
+    const low = M.depts.filter(d => !d.eligible);
+    h += `<div class="card"><h2>手術資料概況</h2><p class="sub">專責參與 ${fmtN(M.rows)} 人次・${dStr(M.minD)} ～ ${dStr(M.maxD)}・${M.depts.filter(d=>d.eligible).length} 科案量 ≥ ${S.settings.minCases} 例${low.length?`（案量不足：${low.map(d => esc(d.name)+`（${d.total}）`).join("、")}）`:""}。各人各科的明細在 <a class="lnk" onclick="go('matrix')">🗺 技能矩陣</a>。</p></div>`;
+  }
+  el.innerHTML = h;
+}
+function short(s, n = 34){ s = String(s); return s.length > n ? s.slice(0, n) + "…" : s; }
+function jsq(s){ return String(s).replace(/\\/g,"\\\\").replace(/'/g,"\\'"); }
+
+function sortedPeople(list, mode){
+  const a = [...list];
+  if (mode === "count") a.sort((x,y) => (y.grad ?? -1) - (x.grad ?? -1) || y.nInd - x.nInd || x.name.localeCompare(y.name));
+  else if (mode === "hireNew") a.sort((x,y) => (y.hire||"").localeCompare(x.hire||"") || x.name.localeCompare(y.name));
+  else if (mode === "hireOld") a.sort((x,y) => (x.hire||"9999").localeCompare(y.hire||"9999") || x.name.localeCompare(y.name));
+  else if (mode === "cases") a.sort((x,y) => y.cases - x.cases);
+  else a.sort((x,y) => x.name.localeCompare(y.name, "zh-Hant"));
+  return a;
+}
+
+function renderMatrix(){
+  const M = S.model; const el = $("#v-matrix");
+  if (!M.rows){ el.innerHTML = ""; return; }
+  const depts = M.depts.filter(d => d.eligible);
+  const hasRoster = rosterSorted().length > 0; const ro = hasRoster && S.ui.matrixRosterOnly !== false;
+  const ppl = sortedPeople(M.visible.filter(p => (p.cases > 0 || p.manual) && (!ro || p.rk)), S.ui.matrixSort);
+  const mode = S.ui.matrixMode;
+  let h = `<div class="card"><div class="row"><h2 style="margin:0">技能矩陣</h2><span class="spacer"></span>
+    <label class="muted" style="font-size:12px">格子顯示</label>
+    <select onchange="S.ui.matrixMode=this.value;render()">
+      <option value="level" ${mode==="level"?"selected":""}>等級</option>
+      <option value="dense" ${mode==="dense"?"selected":""}>密集訓練天數</option>
+      <option value="cases" ${mode==="cases"?"selected":""}>參與案件數</option>
+      <option value="progress" ${mode==="progress"?"selected":""}>必訓進度 %</option>
+    </select>
+    <select onchange="S.ui.matrixSort=this.value;render()">
+      <option value="count" ${S.ui.matrixSort==="count"?"selected":""}>依完訓科數</option>
+      <option value="hireNew" ${S.ui.matrixSort==="hireNew"?"selected":""}>依到職日（新→舊）</option>
+      <option value="hireOld" ${S.ui.matrixSort==="hireOld"?"selected":""}>依到職日（舊→新）</option>
+      <option value="name" ${S.ui.matrixSort==="name"?"selected":""}>依姓名</option>
+    </select>
+    ${hasRoster?`<label style="font-size:12.5px"><input type="checkbox" ${ro?"checked":""} onchange="S.ui.matrixRosterOnly=this.checked;render()"> 只看盤點表人員</label>`:""}
+    <button class="sm" onclick="exportMatrix()">⬇ 匯出 CSV</button></div>
+    <p class="sub" style="margin-top:8px">每一列是一位專責，每一欄是手術資料裡的科別。<b>顏色 = 能力盤點表</b>，格子裡的字 = 手術紀錄（依右上選單）。點格子可直接改盤點表。</p>
+    <div class="legend" style="margin-bottom:10px"><span><i style="background:#10b981"></i>V 完訓</span><span><i style="background:#fcd34d"></i>▲ 訓練中</span><span><i style="background:#ecfdf5;border:1px solid #a7f3d0"></i>未訓練・但手術紀錄已達門檻</span><span><i style="background:#f1f5f9"></i>未訓練</span><span><i style="background:#fff;border:1px solid #e2e8f0"></i>盤點表沒有這科／不在盤點表</span></div>
+    <div class="tw"><table class="matrix"><thead><tr><th class="nm">姓名</th>`;
+  for (const d of depts) h += `<th title="${esc(d.name)}">${esc(d.name)}</th>`;
+  h += `<th class="nm" style="text-align:right">畢業科別</th></tr></thead><tbody>`;
+  for (const p of ppl){
+    const tn = p.tenure ? `<span class="pill ${tenureCls(p.tenure.months)}" style="margin-left:6px;font-size:10.5px">${p.tenure.label}</span>` : "";
+    h += `<tr><td class="nm"><a class="lnk" onclick="openPerson('${esc(jsq(p.name))}')">${esc(p.dname)}</a>${tn}</td>`;
+    const rr = p.rk ? S.roster.people[p.rk] : null;
+    for (const d of depts){
+      const k = p.skills[d.name]; const st = k ? k.status : deptRosterStatus(rr, d.name); const [bg, fg] = cellColor(st, k);
+      let t = "";
+      if (mode === "level") t = st === "ind" ? "V" : st === "trn" ? "▲" : (k && k.auto === "ok") ? "達標" : k && k.cases ? Math.round(k.progress*100) + "%" : "";
+      else if (k){
+        if (mode === "dense") t = k.dense ?? "—";
+        else if (mode === "cases") t = k.cases;
+        else t = Math.round(k.progress*100);
+      }
+      const tip = `${p.dname}・${d.name}\n盤點表：${STATUS[st][0]}｜手術紀錄：${k ? (k.auto==="ok"?"已達門檻":"必訓 "+Math.round(k.progress*100)+"%")+"｜案件 "+k.cases : "無"}`;
+      h += `<td class="c" style="background:${bg};color:${fg}" title="${esc(tip)}" onclick="openJudge('${esc(jsq(p.name))}','${esc(jsq(d.name))}')">${t}</td>`;
+    }
+    h += `<td class="tot num"><b>${p.grad ?? "—"}</b></td></tr>`;
+  }
+  h += `<tr><td class="nm muted" style="font-size:12px">完訓人數</td>`;
+  for (const d of depts){ const n = ppl.filter(p => (p.skills[d.name] ? p.skills[d.name].status : deptRosterStatus(p.rk ? S.roster.people[p.rk] : null, d.name)) === "ind").length; h += `<td class="tot" style="text-align:center;${d.mapped && n===0?"color:#dc2626;font-weight:700":d.mapped && n===1?"color:#ea580c;font-weight:700":""}">${d.mapped ? n : "—"}</td>`; }
+  h += `<td></td></tr></tbody></table></div></div>`;
+  el.innerHTML = h;
+}
+
+function renderDays(){
+  const M = S.model; const el = $("#v-days");
+  if (!M.rows){ el.innerHTML = ""; return; }
+  let depts = M.depts.filter(d => d.eligible);
+  const s = S.ui.daysDeptSort;
+  depts = [...depts].sort((a,b) => s === "median" ? (a.medDense ?? 1e9) - (b.medDense ?? 1e9) : s === "count" ? b.dense.length - a.dense.length : b.total - a.total);
+  const gmax = Math.max(1, ...depts.map(d => d.maxDense || 0));
+  let h = `<div class="card"><div class="row"><h2 style="margin:0">各科獨立天數</h2><span class="spacer"></span>
+    <select onchange="S.ui.daysDeptSort=this.value;render()"><option value="median" ${s==="median"?"selected":""}>依中位數（快→慢）</option><option value="count" ${s==="count"?"selected":""}>依可獨立人數</option><option value="total" ${s==="total"?"selected":""}>依案量</option></select></div>
+    <p class="sub" style="margin-top:8px">這頁是系統依手術紀錄計算的參考值，和你們的判定無關。<b>密集訓練天數</b>：從第一次進該科，到必訓術式全部達 ${M.thr} 次那天為止，這段期間實際有上刀的天數（休假不算）。<b>日曆天</b>：同一段期間的日曆天數（含休假），反映排班密度。</p>
+    <div class="tw"><table><thead><tr><th>科別</th><th class="num">密集天數中位數</th><th class="num">最快</th><th class="num">最慢</th><th class="num">日曆天中位數</th><th class="num">已獨立人數</th><th>分布（● 每人，｜ 中位數）</th></tr></thead><tbody>`;
+  for (const d of depts){
+    const dots = d.dense.map(v => `<i style="left:${(v/gmax*100).toFixed(1)}%"></i>`).join("");
+    const md = d.medDense !== null ? `<b style="left:${(d.medDense/gmax*100).toFixed(1)}%"></b>` : "";
+    h += `<tr><td><a class="lnk" onclick="openDept('${esc(jsq(d.name))}')">${esc(d.name)}</a></td><td class="num"><b>${d.medDense ?? "—"}</b></td><td class="num">${d.minDense ?? "—"}</td><td class="num">${d.maxDense ?? "—"}</td><td class="num">${d.medCal ?? "—"}</td><td class="num">${d.dense.length}</td><td style="min-width:200px"><div class="strip">${dots}${md}</div></td></tr>`;
+  }
+  h += `</tbody></table></div><p class="sub" style="margin-top:8px">分布軸 0 ～ ${gmax} 天。</p></div>`;
+  el.innerHTML = h;
+}
+
+function renderPeople(){
+  const M = S.model; const el = $("#v-people");
+  const q = S.ui.search.trim();
+  let list = M.people.filter(p => S.ui.showHidden || !p.hidden).filter(p => !q || p.name.includes(q) || (p.eid||"").includes(q));
+  list = sortedPeople(list, S.ui.peopleSort);
+  const maxD = M.maxD || todayInt();
+  let h = `<div class="card"><h2>人員資料</h2><p class="sub">人名會從手術資料的「專責護理師」欄位自動帶入，<b>不需要先建人員基本資料</b>。之後拿到員編、到職日再補上即可（可看年資）；離職或不再盤點的人可以隱藏。</p>
+    <form class="row" style="background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px" onsubmit="event.preventDefault();addStaff(this)">
+      <b style="font-size:13px">＋ 補人員資料（選填）</b>
+      <input name="eid" placeholder="員編" style="width:100px">
+      <input name="name" placeholder="姓名（需與資料相同）" required style="width:170px">
+      <label class="muted" style="font-size:12px">到職日</label><input name="hire" type="date">
+      <button class="primary" type="submit">儲存</button>
+    </form>
+    <div class="row" style="margin-bottom:10px">
+      <input placeholder="搜尋姓名或員編…" value="${esc(q)}" oninput="S.ui.search=this.value;clearTimeout(window._sq);window._sq=setTimeout(()=>{render();const i=document.querySelector('#v-people input[placeholder^=搜尋]');i.focus();i.setSelectionRange(i.value.length,i.value.length)},250)" style="width:200px">
+      <select onchange="S.ui.peopleSort=this.value;render()">
+        <option value="count" ${S.ui.peopleSort==="count"?"selected":""}>依畢業科別</option>
+        <option value="hireNew" ${S.ui.peopleSort==="hireNew"?"selected":""}>依年資（淺→深）</option>
+        <option value="hireOld" ${S.ui.peopleSort==="hireOld"?"selected":""}>依年資（深→淺）</option>
+        <option value="cases" ${S.ui.peopleSort==="cases"?"selected":""}>依案件數</option>
+        <option value="name" ${S.ui.peopleSort==="name"?"selected":""}>依姓名</option>
+      </select>
+      <label style="font-size:12.5px"><input type="checkbox" ${S.ui.showHidden?"checked":""} onchange="S.ui.showHidden=this.checked;render()"> 顯示已隱藏人員</label>
+    </div>
+    <div class="tw"><table><thead><tr><th>#</th><th>員編</th><th>姓名</th><th>到職日</th><th>年資</th><th class="num">畢業科別</th><th>盤點表</th><th class="num">案件</th><th>最近上刀</th><th>操作</th></tr></thead><tbody>`;
+  list.forEach((p, i) => {
+    const stale = p.last && dayDiff(p.last, maxD) > 180;
+    h += `<tr style="${p.hidden?"opacity:.5":""}"><td class="muted">${i+1}</td><td>${esc(p.eid)||'<span class="muted">—</span>'}</td><td><b>${esc(p.name)}</b></td><td>${esc(p.hire)||'<span class="muted">—</span>'}</td>
+      <td>${p.tenure?`<span class="pill ${tenureCls(p.tenure.months)}">${p.tenure.label}</span>`:'<span class="muted">—</span>'}</td>
+      <td class="num">${p.grad !== null ? `<b>${p.grad}</b> <span class="muted">/ ${GRAD_N}</span>` : '<span class="muted">—</span>'}</td><td>${p.rk ? '<span class="pill p-ind">已列入</span>' : `<button class="sm" onclick="addToRoster('${esc(jsq(p.name))}')">＋ 加入</button>`}</td><td class="num">${fmtN(p.cases)}</td>
+      <td>${dStr(p.last)}${stale?' <span class="pill p-gray">半年無紀錄</span>':''}</td>
+      <td class="row" style="gap:4px;flex-wrap:nowrap"><button class="sm primary" onclick="openPerson('${esc(jsq(p.name))}')">📊 分析</button><button class="sm" onclick="editStaff('${esc(jsq(p.name))}')">✎</button><button class="sm" onclick="toggleHide('${esc(jsq(p.name))}')">${p.hidden?"顯示":"隱藏"}</button><button class="sm danger" title="刪除" onclick="askRemovePerson('${esc(jsq(p.name))}')">🗑</button></td></tr>`;
+  });
+  const rm = S.settings.removed || [];
+  h += `</tbody></table></div><p class="sub" style="margin-top:8px">顯示 ${list.length} / ${M.people.length} 人。</p>
+    ${rm.length ? `<div class="banner b-info" style="margin-top:6px">🗑 已刪除 ${rm.length} 人：${rm.map(n => `${esc(n)} <a class="lnk" onclick="restorePerson('${esc(jsq(n))}')">復原</a>`).join("、")}</div>` : ""}
+    <div class="legend"><span>年資：</span><span class="pill t1">&lt; 2年</span><span class="pill t2">2–5年</span><span class="pill t3">5–10年</span><span class="pill t4">&gt; 10年</span></div></div>`;
+  el.innerHTML = h;
+}
+
+function renderData(){
+  const M = S.model; const el = $("#v-data"); const st = S.settings;
+  let h = `<div class="card"><h2>📂 手術資料匯入</h2><p class="sub">支援 XLS / XLSX / CSV / TSV。需含欄位：<b>科別名稱</b>、<b>主手術名稱</b>、<b>專責護理師</b>；有<b>手術日期</b>欄位的話，還能算出訓練天數。可直接用原本資料庫匯入的同一份檔案，只會取專責護理師有填的案例。一格有多個人名（用逗號、頓號、斜線或空白分隔）會分別計算。每次匯入會累積；同一段期間不要重複匯入。</p>
+    <div class="drop" id="drop" onclick="document.getElementById('file').click()"><div style="font-size:30px">📤</div><b>拖曳檔案至此，或點擊選取</b><span class="muted">XLS / XLSX / CSV / TSV・可一次選多個月份的檔案</span></div>
+    <input type="file" id="file" multiple accept=".xls,.xlsx,.csv,.tsv,.txt" class="hidden" onchange="handleFiles(this.files);this.value=''">
+    <div id="pending"></div>`;
+  if (M.imports.length){
+    h += `<h3 style="font-size:13.5px;margin:16px 0 6px">匯入記錄</h3><div class="banner b-info" style="margin-bottom:8px">📅 資料涵蓋期間：<b>${dStr(M.minD)} ～ ${dStr(M.maxD)}</b>，共 ${fmtN(M.rows)} 筆專責參與紀錄</div>
+      <div class="tw"><table><thead><tr><th>檔案</th><th>期間</th><th class="num">筆數</th><th>匯入時間</th><th></th></tr></thead><tbody>`;
+    for (const im of [...M.imports].sort((a,b)=>(b.at||"").localeCompare(a.at||""))){
+      h += `<tr><td>${esc(im.file)}${im.mem && !(S.dbState==="local" && S.localOk && !S.demo)?' <span class="pill p-gray">未存檔</span>':''}</td><td>${dStr(im.minD)} ～ ${dStr(im.maxD)}</td><td class="num">${fmtN(im.rows)}</td><td>${esc((im.at||"").replace("T"," ").slice(0,16))}</td><td>${S.demo?"":`<button class="sm danger" onclick="askDeleteImport('${esc(im.id)}')">刪除</button>`}</td></tr>`;
+    }
+    h += `</tbody></table></div>`;
+  }
+  h += `</div>`;
+  // settings
+  h += `<div class="card"><h2>⚙️ 訓練基準設定</h2><p class="sub">系統依每科專責案件的術式頻率自動分級：累積佔比前 <b>${st.high}%</b> 為「高頻 必訓」、到 <b>${st.mid}%</b> 為「中頻 進階」、其餘為「低頻 選修」。每項必訓術式參與達門檻次數，系統就會「建議」該科可獨立（最後仍由你們判定）。各科必訓清單可以手動調整。</p>
+    <form class="row" onsubmit="event.preventDefault();saveSettings(this)" style="margin-bottom:14px">
+      <label>每項術式門檻 <input name="thr" type="number" min="1" max="50" value="${st.thr}" style="width:64px"> 次</label>
+      <label>高頻累積 <input name="high" type="number" min="10" max="95" value="${st.high}" style="width:64px"> %</label>
+      <label>中頻累積 <input name="mid" type="number" min="20" max="100" value="${st.mid}" style="width:64px"> %</label>
+      <label>科別最低案量 <input name="minCases" type="number" min="0" value="${st.minCases}" style="width:72px"> 例</label>
+      <label>排除科別 <input name="exclude" value="${esc((st.exclude ?? DEFAULTS.exclude).join("、"))}" placeholder="例如：眼科、產房" style="width:200px"></label>
+      <button class="primary" type="submit">儲存設定</button>
+    </form>`;
+  const exd = Object.entries(M.excludedDepts);
+  if (exd.length) h += `<div class="banner b-info">🚫 已排除（科別名稱含「${esc((st.exclude ?? DEFAULTS.exclude).join("」、「"))}」）：${exd.map(([d,n]) => esc(d)+`（${fmtN(n)} 筆）`).join("、")}。這些資料還在，只是不列入盤點；把上面「排除科別」清空就會再算進來。</div>`;
+  if (!M.rows) h += `<p class="muted">匯入資料後，這裡會列出各科的必訓術式。</p>`;
+  for (const d of M.depts){
+    const open = S.ui.openDept === d.name;
+    h += `<div class="deptrow" id="dept-${esc(encodeURIComponent(d.name))}"><div class="hd" onclick="S.ui.openDept=${open?"null":`'${esc(jsq(d.name))}'`};render()">
+      <b>${esc(d.name)}</b><span class="muted" style="font-size:12px">${fmtN(d.total)} 例・${d.procs.length} 種術式</span>${d.custom?'<span class="pill p-H">已自訂</span>':''}${!d.eligible?'<span class="pill p-gray">案量不足，不列入盤點</span>':''}<span class="spacer"></span><span class="muted">${open?"▴ 收合":"▾ 編輯"}</span></div>
+      <div class="chips"><b style="color:#5b21b6">必訓：</b>${d.req.map(x=>esc(short(x,50))).join("、")||"—"}</div>`;
+    if (open){
+      const reqSet = new Set(d.req);
+      h += `<div class="reqlist">` + d.procs.map((p,i) => `<label><input type="checkbox" data-proc="${i}" ${reqSet.has(p.name)?"checked":""}> ${tierPill(p.tier)} <span>${esc(p.name)}</span><span class="c">${p.count} 例・${(p.share*100).toFixed(1)}%</span></label>`).join("") + `</div>
+        <div class="row" style="margin-top:8px"><button class="primary sm" onclick="saveReq('${esc(jsq(d.name))}')">儲存此科必訓清單</button><button class="sm" onclick="resetReq('${esc(jsq(d.name))}')">恢復自動（高頻）</button></div>`;
+    }
+    h += `</div>`;
+  }
+  h += `</div>`;
+  if (!S.demo && !M.rows) h += `<div class="card"><h2>先看看效果？</h2><p class="sub">載入一組虛構的範例資料（不會存檔），預覽各個畫面。</p><button onclick="loadDemo()">載入範例資料</button></div>`;
+  el.innerHTML = h;
+  setupDrop();
+  renderPending();
+}
+
+/* ---------- modals ---------- */
+function openModal(html){ $("#modal").innerHTML = html; $("#modalBg").classList.add("on"); }
+function closeModal(){ $("#modalBg").classList.remove("on"); S.ui.modalKind = null; }
+$("#modalBg").addEventListener("click", e => { if (e.target.id === "modalBg") closeModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+function openPerson(name, focusDept, keepScroll){
+  const M = S.model; const p = M.people.find(x => x.name === name); if (!p) return;
+  S.ui.openRosterKey = p.rk;
+  const order = { ind: 0, trn: 1, untr: 2, out: 3, nomap: 4 };
+  const ks = Object.values(p.skills).sort((a,b) => order[a.status]-order[b.status] || b.cases-a.cases);
+  let h = `<div class="mh"><h3>📊 ${esc(p.dname)}</h3><span class="muted">${p.eid?"員編 "+esc(p.eid)+"・":""}${p.hire?"到職 "+esc(p.hire)+"・":""}${p.tenure?"年資 "+p.tenure.label:""}</span><span class="spacer"></span><button onclick="closeModal()">✕ 關閉</button></div><div class="mb">
+    <div class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">
+      <div class="kpi"><div class="l">畢業科別</div><div class="v">${p.grad ?? "—"}</div><div class="n">${p.rk ? `進度 ${pct(rowStats(S.roster.people[p.rk]).prog)}` : "不在盤點表"}</div></div>
+      <div class="kpi"><div class="l">參與案件</div><div class="v">${fmtN(p.cases)}</div></div>
+      <div class="kpi"><div class="l">上刀天數</div><div class="v">${fmtN(p.workDays)}</div><div class="n">${dStr(p.first)} ～ ${dStr(p.last)}</div></div>
+    </div>`;
+  if (p.rk) h += `<p style="margin:0 0 10px"><a class="lnk" onclick="closeModal();S.ui.pmSel='${esc(jsq(p.rk))}';go('pm')">🧩 看 ${esc(p.dname)} 的個人能力矩陣 →</a></p>`;
+  h += p.rk ? rosterSection(p.rk) : `<div class="banner b-info">這位人員還不在能力盤點表。<button class="sm" onclick="addToRoster('${esc(jsq(p.name))}')">＋ 加入盤點表</button></div>`;
+  h += `<h3 style="font-size:14px;margin:18px 0 8px">手術紀錄（各科）</h3>`;
+  if (!ks.length) h += `<p class="muted">這位人員在目前的資料裡沒有專責紀錄。</p>`;
+  h += `<div class="dgrid">`;
+  for (const k of ks){
+    const d = M.deptByName[k.dept];
+    const procRow = x => { const c = k.counts[x]||0; const pct = Math.min(1, c/M.thr)*100; return `<div class="proc"><div><div class="nm" title="${esc(x)}">${esc(x)}</div><div class="pb"><i class="${c>=M.thr?"done":""}" style="width:${pct}%"></i></div></div><div class="ct">${c} / ${M.thr}</div></div>`; };
+    h += `<div class="dcard" ${focusDept===k.dept?'style="border-color:#7c3aed;box-shadow:0 0 0 2px #ede9fe"':''} id="pc-${esc(encodeURIComponent(k.dept))}"><h4>${esc(k.dept)} ${pill(k.status)}${!d.eligible?'<span class="pill p-gray">未列入盤點</span>':''}</h4>
+      <div style="margin-bottom:6px">${suggPill(k)}</div>
+      <div class="facts">${k.cases ? `案件 ${k.cases}・${k.days} 天・必訓進度 ${Math.round(k.progress*100)}%<br>首次 ${dStr(k.first)}${k.reach?`・達必訓門檻於 ${dStr(k.reach)}<br>密集訓練 <b>${k.dense ?? "—"}</b> 天・日曆 ${k.cal ?? "—"} 天${d.medDense!==null?`（該科中位數 ${d.medDense} 天）`:""}`:`・最近 ${dStr(k.last)}`}` : "目前資料期間內沒有這科的手術紀錄。"}</div>
+      <div style="font-size:11.5px;font-weight:600;color:#5b21b6">必訓術式</div>${d.req.map(procRow).join("")||'<div class="muted" style="font-size:12px">此科沒有必訓術式</div>'}
+      ${d.mid.length?`<details><summary>中頻 進階術式（${d.mid.filter(x=>(k.counts[x]||0)>=M.thr).length}/${d.mid.length} 達標）</summary>${d.mid.map(procRow).join("")}</details>`:""}
+    </div>`;
+  }
+  h += `</div>`;
+  h += `</div>`;
+  S.ui.openPersonName = p.name; S.ui.openPersonFocus = focusDept || null;
+  openModal(h); S.ui.modalKind = "person";
+  if (focusDept && !keepScroll) setTimeout(() => { const n = document.getElementById("pc-"+encodeURIComponent(focusDept)); if (n) n.scrollIntoView({ block: "center" }); }, 30);
+}
+
+function openDept(name){
+  const M = S.model; const d = M.deptByName[name]; if (!d) return;
+  S.ui.openDeptName = name;
+  const rows = M.visible.map(p => ({ p, k: p.skills[name] })).filter(x => x.k).sort((a,b) => ({ind:0,trn:1,untr:2,out:3,nomap:4}[a.k.status] - {ind:0,trn:1,untr:2,out:3,nomap:4}[b.k.status]) || b.k.progress - a.k.progress);
+  let h = `<div class="mh"><h3>🏥 ${esc(name)}</h3><span class="muted">${fmtN(d.total)} 例${d.mapped ? `・盤點表完訓 ${d.nInd} 人` : ""}</span><span class="spacer"></span><button onclick="closeModal()">✕ 關閉</button></div><div class="mb">
+    <p class="sub"><b>必訓術式</b>（各需 ${M.thr} 次）：${d.req.map(esc).join("、")}</p>
+    <div class="tw"><table><thead><tr><th>姓名</th><th>盤點表</th><th>手術紀錄</th><th class="num">案件</th><th>必訓進度</th><th class="num">密集天數</th><th class="num">日曆天</th><th>首次</th><th>最近</th></tr></thead><tbody>`;
+  for (const { p, k } of rows) h += `<tr><td><a class="lnk" onclick="openPerson('${esc(jsq(p.name))}','${esc(jsq(name))}')">${esc(p.dname)}</a></td><td>${pill(k.status)}</td><td>${suggPill(k)}</td><td class="num">${k.cases}</td><td><div class="row" style="gap:6px;flex-wrap:nowrap"><div class="bar" style="min-width:70px;width:70px"><i style="width:${(k.progress*100).toFixed(0)}%;background:${k.auto==="ok"?"var(--ind)":"var(--lrn)"}"></i></div>${Math.round(k.progress*100)}%</div></td><td class="num">${k.dense ?? "—"}</td><td class="num">${k.cal ?? "—"}</td><td>${dStr(k.first)}</td><td>${dStr(k.last)}</td></tr>`;
+  h += `</tbody></table></div>
+    <h3 style="font-size:13.5px;margin:16px 0 6px">術式頻率</h3><div class="tw"><table><thead><tr><th>術式</th><th>分級</th><th class="num">例數</th><th class="num">佔比</th></tr></thead><tbody>`;
+  for (const pr of d.procs.slice(0, 40)) h += `<tr><td>${esc(pr.name)}</td><td>${tierPill(pr.tier)}${d.req.includes(pr.name)?' <span class="pill p-H">必訓</span>':''}</td><td class="num">${pr.count}</td><td class="num">${(pr.share*100).toFixed(1)}%</td></tr>`;
+  h += `</tbody></table></div>${d.procs.length>40?`<p class="sub">只列出前 40 項（共 ${d.procs.length} 項）。</p>`:""}</div>`;
+  openModal(h); S.ui.modalKind = "dept";
+}
+
+/* ---------- import ---------- */
+function setupDrop(){
+  const z = $("#drop"); if (!z) return;
+  z.ondragover = e => { e.preventDefault(); z.classList.add("over"); };
+  z.ondragleave = () => z.classList.remove("over");
+  z.ondrop = e => { e.preventDefault(); z.classList.remove("over"); handleFiles(e.dataTransfer.files); };
+}
+async function readTable(file){
+  if (typeof XLSX === "undefined") throw new Error("試算表讀取元件沒有載入，請重新整理頁面再試。");
+  const buf = await file.arrayBuffer();
+  let wb;
+  if (/\.(csv|tsv|txt)$/i.test(file.name)){
+    let text = new TextDecoder("utf-8").decode(buf);
+    if (text.includes(String.fromCharCode(0xFFFD))) { try { text = new TextDecoder("big5").decode(buf); } catch(e){} }
+    if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+    const tsv = /\.tsv$/i.test(file.name) || (text.split("\n")[0].split("\t").length > text.split("\n")[0].split(",").length);
+    wb = XLSX.read(text, { type: "string", FS: tsv ? "\t" : ",", raw: true });
+  } else wb = XLSX.read(buf, { type: "array" });
+  let best = null;
+  for (const sn of wb.SheetNames){
+    const aoa = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, defval: "", raw: true });
+    for (let i = 0; i < Math.min(15, aoa.length); i++){
+      const hdr = aoa[i].map(x => String(x).replace(/\s/g, ""));
+      const col = findCols(hdr);
+      if (col.dept >= 0 && col.np >= 0){
+        const body = aoa.slice(i+1);
+        const n = body.filter(r => String(r[col.dept] ?? "").trim()).length;
+        if (!best || n > best.n) best = { sheet: sn, hdr, col, body, n, sheets: wb.SheetNames.length };
+        break;
+      }
+    }
+  }
+  if (best) return best;
+  throw new Error("找不到「科別名稱」與「專責護理師」欄位。請確認第一列是欄位名稱。");
+}
+function findCols(h){
+  const f = (...tests) => { for (const t of tests){ const i = h.findIndex(t); if (i >= 0) return i; } return -1; };
+  return {
+    dept: f(x => x === "科別名稱", x => x.includes("科別")),
+    proc: f(x => x === "主手術名稱", x => x.includes("主手術"), x => x.includes("手術名稱"), x => x.includes("術式")),
+    np: f(x => x.includes("專責護理師"), x => x.includes("專責")),
+    date: f(x => x === "手術日期", x => x.includes("手術日"), x => x.includes("開刀日"), x => x.includes("日期") && !x.includes("出生") && !x.includes("住院") && !x.includes("出院"), x => x === "日期")
+  };
+}
+async function parseFile(file, extraOverlap){
+  const t = await readTable(file);
+  if (t.col.proc < 0) throw new Error("找不到「主手術名稱」欄位。");
+  const rows = []; let badDate = 0, noNp = 0, total = 0, cases = 0; const eids = {};
+  for (const r of t.body){
+    const dept = String(r[t.col.dept] ?? "").trim(); const proc = String(r[t.col.proc] ?? "").trim();
+    if (!dept && !proc) continue;
+    total++;
+    const ppl = splitPeople(r[t.col.np]); if (!ppl.length){ noNp++; continue; }
+    const names = ppl.map(x => x.name); for (const x of ppl) if (x.eid && !eids[x.name]) eids[x.name] = x.eid;
+    let d = 0; if (t.col.date >= 0){ d = parseDate(r[t.col.date]); if (!d){ badDate++; continue; } }
+    cases++;
+    for (const n of names) rows.push({ d, dept: dept || "（未填科別）", proc: proc || "（未填術式）", np: n });
+  }
+  if (!rows.length) throw new Error(`讀到 ${total} 筆手術，但沒有任何一筆有專責護理師${t.col.date>=0?"與可辨識的日期":""}。`);
+  let minD = Infinity, maxD = 0; for (const r of rows){ if (r.d < minD) minD = r.d; if (r.d > maxD) maxD = r.d; }
+  if (!maxD){ minD = 0; maxD = 0; }
+  const others = S.imports.concat(S.memImports, extraOverlap);
+  const overlap = maxD ? others.filter(im => im.maxD && !(im.maxD < minD || im.minD > maxD)) : [];
+  return { file: file.name, sheet: t.sheet, sheets: t.sheets, eids, cases, rows, total, noNp, badDate, minD, maxD, overlap, cols: t.col, hdr: t.hdr, names: new Set(rows.map(r=>r.np)).size, depts: new Set(rows.map(r=>r.dept)).size };
+}
+async function handleFiles(fileList){
+  let files = [...(fileList || [])]; if (!files.length) return;
+  // 能力盤點表檔案自動轉到盤點表匯入
+  const rest = [];
+  for (const f of files){
+    let routed = false;
+    if (/\.xlsx?$/i.test(f.name) && typeof XLSX !== "undefined"){
+      try { const wb = XLSX.read(await f.arrayBuffer(), { type: "array" }); const r = detectRoster(wb); const hasSurg = wb.SheetNames.some(sn => { const a = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, defval: "" }).slice(0, 15); return a.some(row => row.some(x => String(x).includes("專責護理師")) && row.some(x => String(x).includes("科別"))); });
+        if (r && !hasSurg){ r.file = f.name; S.ui.rosterPending = r; go("roster"); setTimeout(showRosterPreview, 50); routed = true; } } catch (e) {}
+    }
+    if (!routed) rest.push(f);
+  }
+  files = rest; if (!files.length) return;
+  if (S.demo) exitDemo(true);
+  if (S.view !== "data") go("data");
+  toast(`讀取 ${files.length} 個檔案中…`, 20000);
+  const list = [];
+  for (const f of files){
+    try { list.push(await parseFile(f, list.filter(x => !x.error))); }
+    catch (e) { list.push({ file: f.name, error: e.message || String(e) }); }
+  }
+  list.sort((a,b) => (a.minD||0) - (b.minD||0));
+  S.ui.pending = list;
+  $("#toast").style.display = "none";
+  renderPending();
+  const el = $("#pending"); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+function renderPending(){
+  const el = $("#pending"); if (!el) return; const L = S.ui.pending || [];
+  if (!L.length){ el.innerHTML = ""; return; }
+  const ok = L.filter(P => !P.error);
+  let h = `<div class="banner b-warn" style="margin-top:12px;border-width:2px"><b style="font-size:14px">👉 還沒匯入！請檢查下面 ${L.length} 個檔案，再按「確認匯入」</b>`;
+  for (const P of L){
+    if (P.error){ h += `<div style="margin-top:10px;padding-top:10px;border-top:1px dashed #fcd34d;color:#b91c1c"><b>❌ ${esc(P.file)}</b>：${esc(P.error)}（這個檔案不會匯入）</div>`; continue; }
+    const c = P.cols, H = P.hdr;
+    h += `<div style="margin-top:10px;padding-top:10px;border-top:1px dashed #fcd34d;color:#334155"><b>📄 ${esc(P.file)}</b>　${P.maxD?`${dStr(P.minD)} ～ ${dStr(P.maxD)}`:"（無日期）"}　全檔 ${fmtN(P.total)} 台手術，其中 <b>${fmtN(P.cases)}</b> 台有專責參與（${P.names} 人、${P.depts} 科；一台多位專責分別計算，共 ${fmtN(P.rows.length)} 人次）
+      <br><span class="muted" style="font-size:12px">${P.sheets>1?`讀取工作表「${esc(P.sheet)}」（資料最多的那一張）・`:""}${Object.keys(P.eids).length?`自動帶入 ${Object.keys(P.eids).length} 人的員編・`:""}欄位：日期「${c.date>=0?esc(H[c.date]):"（無）"}」・科別「${esc(H[c.dept])}」・術式「${esc(H[c.proc])}」・專責「${esc(H[c.np])}」${P.noNp?`・${fmtN(P.noNp)} 筆沒有專責已略過`:""}</span>
+      ${P.badDate?`<br>⚠️ ${fmtN(P.badDate)} 筆日期無法辨識，已略過。`:""}
+      ${P.overlap.length?`<br>⚠️ 和「${P.overlap.map(o=>esc(o.file)).join("」、「")}」的日期重疊，同一台刀可能被算兩次。`:""}</div>`;
+  }
+  h += `<div class="row" style="margin-top:12px">${ok.length?`<button class="primary" onclick="commitPending()">確認匯入${L.length>1?`（${ok.length} 個檔案）`:""}</button>`:""}<button onclick="S.ui.pending=[];renderPending()">取消</button></div></div>`;
+  el.innerHTML = h;
+}
+async function commitPending(){
+  const L = (S.ui.pending || []).filter(P => !P.error); S.ui.pending = [];
+  renderPending();
+  let n = 0;
+  for (const P of L){ toast(`匯入中… ${P.file}`, 20000); if (await commitOne(P)) n += P.rows.length; }
+  await applyEids(L);
+  if (S.dbState === "local" && S.localOk) await saveLocal();
+  render();
+  if (n) toast(`✅ 已匯入 ${L.length} 個檔案，共 ${fmtN(n)} 筆專責紀錄`, 4000);
+}
+async function applyEids(L){
+  const all = {}; for (const P of L) Object.assign(all, P.eids || {});
+  const have = staffByName();
+  for (const name in all){
+    const ex = have[name]; if (ex && ex.eid) continue;
+    const id = ex?._id || ("s" + Date.now().toString(36) + Math.random().toString(36).slice(2,6));
+    const body = { name, eid: all[name], hire: ex?.hire || "", hidden: ex?.hidden || false };
+    S.staff[id] = body;
+    if (S.db && S.dbState === "ok" && !S.demo && S.canWrite){ try { await dbRetry(() => S.db.doc(`staff/${id}`).set(body)); } catch (e) {} }
+  }
+}
+async function commitOne(P){
+  const id = "i" + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+  const CH = 4000; const chunks = [];
+  for (let i = 0; i < P.rows.length; i += CH){
+    const part = P.rows.slice(i, i+CH);
+    const D = [], Pr = [], N = []; const di = {}, pi = {}, ni = {};
+    const idx = (map, arr, v) => map[v] ?? (map[v] = arr.push(v) - 1);
+    const rows = part.map(r => [r.d, idx(di, D, r.dept), idx(pi, Pr, r.proc), idx(ni, N, r.np)]);
+    chunks.push({ imp: id, depts: D, procs: Pr, names: N, rows });
+  }
+  const meta = { file: P.file, at: new Date().toISOString().slice(0,19), rows: P.rows.length, minD: P.minD, maxD: P.maxD, chunks: chunks.length };
+  if (S.db && S.dbState !== "off" && S.dbState !== "local" && S.canWrite){
+    try {
+      for (let k = 0; k < chunks.length; k++) await dbRetry(() => S.db.doc(`records/${id}-${k}`).set(chunks[k]));
+      await dbRetry(() => S.db.doc(`imports/${id}`).set(meta));
+      chunks.forEach((c,k) => S.chunks[`${id}-${k}`] = c);
+      if (!S.imports.find(x => x.id === id)) S.imports.push({ id, ...meta });
+      return true;
+    } catch (e) { handleWriteErr(e); }
+  }
+  chunks.forEach((c,k) => S.memChunks[`${id}-${k}`] = c); S.memImports.push({ id, mem: true, ...meta });
+  return true;
+}
+function askDeleteImport(id){
+  const im = S.imports.concat(S.memImports).find(x => x.id === id); if (!im) return;
+  openModal(`<div class="mh"><h3>刪除匯入記錄</h3><span class="spacer"></span><button onclick="closeModal()">✕</button></div><div class="mb"><p>確定要刪除「<b>${esc(im.file)}</b>」（${fmtN(im.rows)} 筆，${dStr(im.minD)} ～ ${dStr(im.maxD)}）？所有人看到的盤點結果都會一起更新，刪除後無法復原，要再用原檔重新匯入。</p><div class="row"><button class="primary" style="background:#dc2626;border-color:#dc2626" onclick="deleteImport('${esc(id)}')">刪除</button><button onclick="closeModal()">取消</button></div></div>`);
+}
+async function deleteImport(id){
+  closeModal();
+  const mi = S.memImports.findIndex(x => x.id === id);
+  if (mi >= 0){ S.memImports.splice(mi,1); for (const k in S.memChunks) if (S.memChunks[k].imp === id) delete S.memChunks[k]; await saveLocal(); render(); return; }
+  const im = S.imports.find(x => x.id === id); if (!im || !S.db) return;
+  try {
+    await dbRetry(() => S.db.doc(`imports/${id}`).delete());
+    for (let k = 0; k < (im.chunks||0); k++) await dbRetry(() => S.db.doc(`records/${id}-${k}`).delete());
+    S.imports = S.imports.filter(x => x.id !== id);
+    for (const k in S.chunks) if (S.chunks[k]?.imp === id) delete S.chunks[k];
+    toast("已刪除"); render();
+  } catch (e) { handleWriteErr(e); }
+}
+
+/* ---------- settings & staff ---------- */
+async function saveSettings(f){
+  const n = (k, lo, hi, def) => { let v = parseInt(f[k].value, 10); if (isNaN(v)) v = def; return Math.min(hi, Math.max(lo, v)); };
+  const ns = { ...S.settings, thr: n("thr",1,50,3), high: n("high",10,95,50), mid: n("mid",20,100,80), minCases: n("minCases",0,100000,20),
+    exclude: f.exclude.value.split(/[,，、;；\s]+/).map(x => x.trim()).filter(Boolean) };
+  if (ns.mid < ns.high) ns.mid = ns.high;
+  await writeSettings(ns);
+}
+async function saveReq(dept){
+  const d = S.model.deptByName[dept];
+  const boxes = document.querySelectorAll(`#dept-${CSS.escape(encodeURIComponent(dept))} input[type=checkbox]`);
+  const picked = [...boxes].filter(b => b.checked).map(b => d.procs[+b.dataset.proc].name);
+  if (!picked.length){ toast("至少要勾一項必訓術式"); return; }
+  const req = { ...(S.settings.req||{}) }; req[dept] = picked;
+  await writeSettings({ ...S.settings, req });
+}
+async function resetReq(dept){ const req = { ...(S.settings.req||{}) }; delete req[dept]; await writeSettings({ ...S.settings, req }); }
+async function writeSettings(ns){
+  const prev = S.settings; S.settings = ns; render();
+  if (S.dbState === "local" && !S.demo){ await saveLocal(); toast(S.localOk ? "✅ 設定已儲存" : "設定已套用（未存檔）"); return; }
+  if (S.demo || !S.db || S.dbState === "off") { toast("設定已套用（未存檔）"); return; }
+  try { await dbRetry(() => S.db.doc("config/settings").set(ns)); toast("✅ 設定已儲存，所有人共用"); }
+  catch (e) { S.settings = prev; render(); handleWriteErr(e); }
+}
+async function putStaff(rec){
+  const name = rec.name.trim(); if (!name) return;
+  const existing = staffByName()[name];
+  const id = existing?._id || ("s" + Date.now().toString(36) + Math.random().toString(36).slice(2,5));
+  const body = { name, eid: rec.eid ?? existing?.eid ?? "", hire: rec.hire ?? existing?.hire ?? "", hidden: rec.hidden ?? existing?.hidden ?? false };
+  const prev = S.staff[id]; S.staff[id] = body; render();
+  if (S.dbState === "local" && !S.demo){ await saveLocal(); return; }
+  if (S.demo || !S.db || S.dbState === "off") return;
+  try { await dbRetry(() => S.db.doc(`staff/${id}`).set(body)); }
+  catch (e) { if (prev) S.staff[id] = prev; else delete S.staff[id]; render(); handleWriteErr(e); }
+}
+function addStaff(f){ putStaff({ name: f.name.value, eid: f.eid.value.trim(), hire: f.hire.value || "" }).then(() => toast("✅ 已儲存人員資料")); }
+function editStaff(name){
+  const p = S.model.people.find(x => x.name === name);
+  openModal(`<div class="mh"><h3>✎ ${esc(name)}</h3><span class="spacer"></span><button onclick="closeModal()">✕</button></div><div class="mb">
+    <form class="row" onsubmit="event.preventDefault();putStaff({name:'${esc(jsq(name))}',eid:this.eid.value.trim(),hire:this.hire.value||''}).then(()=>{closeModal();toast('✅ 已儲存')})">
+      <label>員編 <input name="eid" value="${esc(p?.eid||"")}" style="width:110px"></label>
+      <label>到職日 <input name="hire" type="date" value="${esc(p?.hire||"")}"></label>
+      <button class="primary" type="submit">儲存</button></form>
+    ${p?.manual && !p.cases ? `<p class="sub" style="margin-top:12px">這位人員沒有手術紀錄。<a class="lnk" onclick="removeStaff('${esc(jsq(name))}')">刪除這筆人員資料</a></p>` : ""}</div>`);
+}
+async function removeStaff(name){
+  const s = staffByName()[name]; if (!s) return; closeModal();
+  const prev = S.staff[s._id]; delete S.staff[s._id]; render();
+  if (S.dbState === "local" && !S.demo){ await saveLocal(); return; }
+  if (S.demo || !S.db) return;
+  try { await dbRetry(() => S.db.doc(`staff/${s._id}`).delete()); } catch (e) { S.staff[s._id] = prev; render(); handleWriteErr(e); }
+}
+function askRemovePerson(name){
+  const p = S.model.people.find(x => x.name === name);
+  openModal(`<div class="mh"><h3>刪除人員</h3><span class="spacer"></span><button onclick="closeModal()">✕</button></div><div class="mb">
+    <p>確定要刪除「<b>${esc(name)}</b>」嗎？${p && p.cases ? `這個人的 ${fmtN(p.cases)} 筆手術紀錄會一起從盤點拿掉，以後再匯入新資料也不會算進來。` : ""}</p>
+    <p class="sub">刪錯了可以在人員頁最下方按「復原」。</p>
+    <div class="row"><button class="primary" style="background:#dc2626;border-color:#dc2626" onclick="removePerson('${esc(jsq(name))}')">刪除</button><button onclick="closeModal()">取消</button></div></div>`);
+}
+async function removePerson(name){
+  closeModal();
+  const s = staffByName()[name];
+  if (s){ delete S.staff[s._id]; if (S.db && S.dbState === "ok" && !S.demo){ try { await dbRetry(() => S.db.doc(`staff/${s._id}`).delete()); } catch (e) {} } }
+  const removed = Array.from(new Set([...(S.settings.removed || []), name]));
+  await writeSettings({ ...S.settings, removed });
+}
+async function restorePerson(name){ await writeSettings({ ...S.settings, removed: (S.settings.removed || []).filter(n => n !== name) }); }
+/* ---------- 能力盤點表：編輯與儲存 ---------- */
+let rosterWriting = Promise.resolve();
+async function persistRoster(prev){
+  if (S.demo) return;
+  if (S.dbState === "local"){ await saveLocal(); return; }
+  if (!S.db || S.dbState === "off") return;
+  const snap = S.roster;
+  rosterWriting = rosterWriting.then(async () => {
+    try { await dbRetry(() => S.db.doc("config/roster").set({ r: snap })); }
+    catch (e) { if (prev) { S.roster = prev; render(); } handleWriteErr(e); }
+  });
+  await rosterWriting;
+}
+function cloneRoster(){ return JSON.parse(JSON.stringify(S.roster)); }
+let rosterSaveTimer = null, rosterPrev = null;
+function rosterChanged(prev){
+  // 連續點格子時合併成一次儲存
+  if (!rosterPrev) rosterPrev = prev;
+  clearTimeout(rosterSaveTimer);
+  rosterSaveTimer = setTimeout(() => { const pv = rosterPrev; rosterPrev = null; persistRoster(pv); }, 500);
+}
+async function setMark(kind, key, ck, val){
+  const prev = cloneRoster(); const r = S.roster.people[key]; if (!r) return;
+  r[kind] = { ...(r[kind] || {}) }; if (val) r[kind][ck] = val; else delete r[kind][ck];
+  rerenderKeepModal(); rosterChanged(prev);
+}
+function cycleMark(kind, key, ck){
+  const r = S.roster.people[key]; if (!r) return;
+  const cur = (r[kind] || {})[ck] || ""; const next = cur === "" ? "▲" : cur === "▲" ? "V" : "";
+  setMark(kind, key, ck, next);
+}
+function setRosterField(key, field, val){
+  const prev = cloneRoster(); const r = S.roster.people[key]; if (!r) return;
+  r[field] = typeof val === "string" ? val.trim() : val; rerenderKeepModal(); rosterChanged(prev);
+}
+function setQuota(v){ const prev = cloneRoster(); const n = parseInt(v, 10); S.roster.quota = isNaN(n) ? null : n; render(); rosterChanged(prev); }
+function setEvalDate(which, v){ const prev = cloneRoster(); S.roster[which] = v; rosterChanged(prev); }
+function newRosterKey(eid, name){ return (eid ? "e" + eid : "n" + name).replace(/[^\w㐀-鿿豈-﫿]/g, "_"); }
+function addToRoster(name){
+  const p = S.model.people.find(x => x.name === name); if (!p) return;
+  const prev = cloneRoster(); const key = newRosterKey(p.eid, p.name);
+  const order = Math.max(0, ...Object.values(S.roster.people).map(r => r.order || 0)) + 1;
+  S.roster.people[key] = { name: p.name, eid: p.eid || "", shift: "", leave: false, note: "", order, cols: {}, self: {}, peer: {} };
+  rerenderKeepModal(); rosterChanged(prev); toast(`已加入盤點表：${p.name}`);
+}
+function addRosterManual(f){
+  const name = f.name.value.trim(); if (!name) return;
+  const eid = f.eid.value.trim(); const prev = cloneRoster(); const key = newRosterKey(eid, name);
+  if (S.roster.people[key]){ toast("盤點表裡已經有這個人"); return; }
+  const order = Math.max(0, ...Object.values(S.roster.people).map(r => r.order || 0)) + 1;
+  S.roster.people[key] = { name, eid, shift: f.shift.value.trim(), leave: false, note: "", order, cols: {}, self: {}, peer: {} };
+  render(); rosterChanged(prev); toast(`已加入：${name}`);
+}
+function rosterRowMenu(key){
+  const r = S.roster.people[key]; if (!r) return;
+  openModal(`<div class="mh"><h3>✎ ${esc(r.name)}</h3><span class="spacer"></span><button onclick="closeModal()">✕</button></div><div class="mb">
+    <form class="row" style="gap:12px" onsubmit="event.preventDefault();saveRosterRow('${esc(jsq(key))}',this)">
+      <label>姓名 <input name="name" value="${esc(r.name)}" style="width:110px"></label>
+      <label>員編 <input name="eid" value="${esc(r.eid||"")}" style="width:90px"></label>
+      <label>班別 <input name="shift" value="${esc(r.shift||"")}" list="shiftOpts" style="width:70px"></label>
+      <label>順序 <input name="order" type="number" value="${r.order ?? ""}" style="width:64px"></label>
+      <label><input name="leave" type="checkbox" ${r.leave?"checked":""}> 留停</label>
+      <label>備註 <input name="note" value="${esc(r.note||"")}" placeholder="例如：115.09.1 安胎假" style="width:180px"></label>
+      <button class="primary" type="submit">儲存</button></form>
+    <datalist id="shiftOpts"><option>D</option><option>E</option><option>N</option><option>N+E</option><option>PT</option></datalist>
+    <p class="sub" style="margin-top:14px">班別填 PT 會算成兼職，不列入「現有」與完訓率。留停的人會排在最下面，也不列入。</p>
+    <p style="margin-top:14px"><a class="lnk" style="color:#dc2626" onclick="askRemoveRoster('${esc(jsq(key))}')">從盤點表移除這個人…</a></p></div>`);
+  S.ui.modalKind = "rowmenu";
+}
+function saveRosterRow(key, f){
+  const prev = cloneRoster(); const r = S.roster.people[key]; if (!r) return;
+  r.name = f.name.value.trim() || r.name; r.eid = f.eid.value.trim(); r.shift = f.shift.value.trim(); r.leave = f.leave.checked; r.note = f.note.value.trim();
+  const o = parseInt(f.order.value, 10); r.order = isNaN(o) ? r.order : o;
+  closeModal(); render(); rosterChanged(prev); toast("✅ 已儲存");
+}
+function askRemoveRoster(key){
+  const r = S.roster.people[key]; if (!r) return;
+  openModal(`<div class="mh"><h3>從盤點表移除</h3><span class="spacer"></span><button onclick="closeModal()">✕</button></div><div class="mb">
+    <p>確定要把「<b>${esc(r.name)}</b>」從能力盤點表移除？他在盤點表、自評、他評的勾選都會一起刪掉，無法復原（手術紀錄不受影響）。</p>
+    <div class="row"><button class="primary" style="background:#dc2626;border-color:#dc2626" onclick="removeRoster('${esc(jsq(key))}')">移除</button><button onclick="closeModal()">取消</button></div></div>`);
+}
+function removeRoster(key){ const prev = cloneRoster(); delete S.roster.people[key]; closeModal(); render(); rosterChanged(prev); toast("已移除"); }
+function rerenderKeepModal(){
+  const open = $("#modalBg").classList.contains("on");
+  const sc = $("#modalBg").scrollTop;
+  const which = S.ui.modalKind;
+  render();
+  if (!open) return;
+  if (which === "person") openPerson(S.ui.openPersonName, S.ui.openPersonFocus, true);
+  else if (which === "rperson") openRosterPerson(S.ui.openRosterKey);
+  else if (which === "dept") openDept(S.ui.openDeptName);
+  else if (which === "judge") openJudge(S.ui.openJudgeName, S.ui.openJudgeDept);
+  $("#modalBg").scrollTop = sc;
+}
+function openJudge(name, dept){
+  const M = S.model; const p = M.people.find(x => x.name === name); const d = M.deptByName[dept]; if (!p || !d) return;
+  S.ui.openJudgeName = name; S.ui.openJudgeDept = dept;
+  const k = p.skills[dept]; const cs = COLS.filter(c => c.dept === dept); const r = p.rk ? S.roster.people[p.rk] : null;
+  const procRow = x => { const c = k?.counts[x]||0; const w = Math.min(1, c/M.thr)*100; return `<div class="proc"><div><div class="nm" title="${esc(x)}">${esc(x)}</div><div class="pb"><i class="${c>=M.thr?"done":""}" style="width:${w}%"></i></div></div><div class="ct">${c} / ${M.thr}</div></div>`; };
+  let top = "";
+  if (!cs.length) top = `<div class="banner b-info">能力盤點表沒有「${esc(dept)}」這一欄，這裡只有手術紀錄可以參考。</div>`;
+  else if (!r) top = `<div class="banner b-info">${esc(p.dname)} 還不在能力盤點表。<button class="sm" onclick="addToRoster('${esc(jsq(name))}')">＋ 加入盤點表</button></div>`;
+  else top = `<div class="tw" style="margin-bottom:10px"><table><tbody>${cs.map(c => `<tr><td><b>${esc(c.label)}</b></td><td>${markBtns("cols", p.rk, c.k, (r.cols||{})[c.k] || "")}</td></tr>`).join("")}</tbody></table></div>`;
+  openModal(`<div class="mh"><h3>${esc(p.dname)}・${esc(dept)}</h3>${pill(k ? k.status : deptRosterStatus(r, dept))}<span class="spacer"></span><a class="lnk" onclick="openPerson('${esc(jsq(name))}','${esc(jsq(dept))}')">看全部 →</a><button onclick="closeModal()">✕</button></div><div class="mb">
+    ${top}
+    <div style="margin-bottom:8px">${suggPill(k)}</div>
+    <div class="facts" style="font-size:12.5px;color:var(--ink2);margin-bottom:8px">${k && k.cases ? `案件 ${k.cases}・${k.days} 天・首次 ${dStr(k.first)}・最近 ${dStr(k.last)}` : "目前資料期間內沒有這科的手術紀錄。"}</div>
+    <div style="font-size:11.5px;font-weight:600;color:#5b21b6">必訓術式（參考）</div>${d.req.map(procRow).join("")}
+    ${d.mid.length?`<details><summary>中頻術式（${d.mid.length} 項）</summary>${d.mid.map(procRow).join("")}</details>`:""}</div>`);
+  S.ui.modalKind = "judge";
+}
+/* 個人：盤點表 + 自評／他評 三方比對 */
+function rosterSection(key){
+  const r = S.roster.people[key]; if (!r) return "";
+  const st = rowStats(r);
+  let h = `<div class="card" style="padding:14px 16px;margin-bottom:12px"><div class="row"><h2 style="margin:0">📋 能力盤點表</h2><span class="muted" style="font-size:12.5px">班別 ${esc(r.shift||"—")}・畢業科別 ${st.grad}/${GRAD_N}・進度 ${pct(st.prog)}・值班科 ${pct(st.duty)}${r.leave?"・留停":""}</span><span class="spacer"></span><button class="sm" onclick="rosterRowMenu('${esc(jsq(key))}')">✎ 編輯</button></div>
+    <p class="sub" style="margin:6px 0 8px">點格子切換：空白 → ▲ → V → 空白。</p>
+    <div class="tw"><table class="roster"><thead><tr>${COLS.map(c => `<th class="cl">${esc(c.label)}</th>`).join("")}</tr></thead><tbody><tr>${COLS.map(c => { const v = (r.cols||{})[c.k] || ""; return `<td class="mk ${mkCls(v)}" onclick="cycleMark('cols','${esc(jsq(key))}','${c.k}')">${esc(v)}</td>`; }).join("")}</tr></tbody></table></div>
+    <h3 style="font-size:13.5px;margin:14px 0 6px">三方比對（組長／自評／他評）</h3>
+    <div class="tw"><table class="roster"><thead><tr><th></th>${EVAL_COLS.map(e => `<th class="cl">${esc(e.k)}</th>`).join("")}</tr></thead><tbody>
+      <tr><td><b>組長</b></td>${EVAL_COLS.map(e => { const v = leaderEval(r, e); return `<td class="mk ${mkCls(v)}" style="cursor:default">${esc(v)}</td>`; }).join("")}</tr>
+      <tr><td><b>自評</b></td>${EVAL_COLS.map(e => { const v = (r.self||{})[e.k] || ""; return `<td class="mk ${mkCls(v)}" onclick="cycleMark('self','${esc(jsq(key))}','${esc(jsq(e.k))}')">${esc(v)}</td>`; }).join("")}</tr>
+      <tr><td><b>他評</b></td>${EVAL_COLS.map(e => { const v = (r.peer||{})[e.k] || ""; return `<td class="mk ${mkCls(v)}" onclick="cycleMark('peer','${esc(jsq(key))}','${esc(jsq(e.k))}')">${esc(v)}</td>`; }).join("")}</tr>
+      <tr><td class="muted" style="font-size:11.5px">不一致</td>${EVAL_COLS.map(e => { const d = evalDiff(r, e); return `<td style="text-align:center;color:#dc2626;font-weight:700">${d ? "≠" : ""}</td>`; }).join("")}</tr>
+    </tbody></table></div></div>`;
+  return h;
+}
+function evalDiff(r, e){
+  const vals = [leaderEval(r, e), (r.self||{})[e.k] || "", (r.peer||{})[e.k] || ""].filter(Boolean);
+  return vals.length >= 2 && new Set(vals).size > 1;
+}
+function openRosterPerson(key){
+  const p = S.model.byRk[key];
+  if (p){ openPerson(p.name); return; }
+  const r = S.roster.people[key]; if (!r) return;
+  S.ui.openRosterKey = key;
+  openModal(`<div class="mh"><h3>📊 ${esc(r.name)}</h3><span class="muted">${r.eid?"員編 "+esc(r.eid):""}</span><span class="spacer"></span><button onclick="closeModal()">✕ 關閉</button></div><div class="mb">${rosterSection(key)}<p class="muted">目前匯入的手術資料裡沒有這位人員的專責紀錄${S.model.rows ? "（用員編或姓名對不上）" : ""}。</p></div>`);
+  S.ui.modalKind = "rperson";
+}
+function toggleHide(name){ const p = S.model.people.find(x => x.name === name); putStaff({ name, hidden: !p.hidden }); }
+
+/* ---------- 個人能力矩陣：盤點表 × 手術紀錄 × 自評／他評 ---------- */
+const LV = {
+  A: { t: "完訓・有實績", s: "V+", bg: "#047857", fg: "#fff", d: "盤點表 V，且手術紀錄已達門檻" },
+  B: { t: "完訓",         s: "V",  bg: "#6ee7b7", fg: "#064e3b", d: "盤點表 V，資料期間內手術紀錄未達門檻或沒有紀錄" },
+  C: { t: "可評核升 V",   s: "▲↑", bg: "#3b82f6", fg: "#fff", d: "盤點表 ▲，但手術紀錄已達門檻" },
+  D: { t: "訓練中",       s: "▲",  bg: "#fcd34d", fg: "#78350f", d: "盤點表 ▲，手術紀錄還沒達門檻" },
+  E: { t: "有接觸",       s: "·",  bg: "#fef3c7", fg: "#92400e", d: "盤點表空白，但有手術紀錄" },
+  N: { t: "未訓練",       s: "",   bg: "#f1f5f9", fg: "#94a3b8", d: "盤點表空白，也沒有手術紀錄" }
+};
+const COL_EVAL = {}; for (const e of EVAL_COLS) for (const k of e.cols) COL_EVAL[k] = e.k;
+function colData(p, c){
+  const M = S.model;
+  if (!M.rows || !c.dept) return null;
+  const k = p && p.skills[c.dept];
+  if (!k) return { cases: 0, ok: false, progress: 0, last: null };
+  let cs = 0; for (const pr in k.counts) if (/cesarean|剖腹|c\/s/i.test(pr)) cs += k.counts[pr];
+  if (c.k === "CSec") return { cases: cs, ok: cs >= M.thr, progress: Math.min(1, cs / M.thr), last: cs ? k.last : null };
+  if (c.k === "GYN") return { cases: k.cases - cs, ok: k.auto === "ok", progress: k.progress, last: k.last };
+  return { cases: k.cases, ok: k.auto === "ok", progress: k.progress, last: k.last };
+}
+function combinedLv(mark, d){
+  if (mark === "V") return d && d.ok ? "A" : "B";
+  if (mark === "▲") return d && d.ok ? "C" : "D";
+  return d && d.cases > 0 ? "E" : "N";
+}
+function lvTag(l, txt){ const x = LV[l]; return `<span class="lv" style="background:${x.bg};color:${x.fg}" title="${esc(x.d)}">${txt ?? esc(x.t)}</span>`; }
+function pmPerson(r){
+  const p = S.model.byRk[r.key] || null;
+  const rows = COLS.map(c => { const mark = (r.cols || {})[c.k] || ""; const d = colData(p, c); const ek = COL_EVAL[c.k];
+    return { c, mark, d, lv: combinedLv(mark, d), self: ek ? (r.self || {})[ek] || "" : null, peer: ek ? (r.peer || {})[ek] || "" : null }; });
+  const advice = [];
+  for (const x of rows){
+    if (x.lv === "C") advice.push(`<b>${esc(x.c.label)}</b>：盤點表是 ▲，但手術紀錄已達門檻（${x.d.cases} 台）→ 可以安排評核，考慮升為 V。`);
+    if (x.lv === "E") advice.push(`<b>${esc(x.c.label)}</b>：盤點表空白，但已有 ${x.d.cases} 台手術紀錄 → 可以考慮標 ▲，正式開始訓練。`);
+    if (x.lv === "B" && x.d && x.d.cases === 0 && S.model.rows) advice.push(`<b>${esc(x.c.label)}</b>：已完訓，但資料期間內沒有上刀紀錄 → 留意技能維持。`);
+    const ev = [x.self, x.peer].filter(Boolean); const lead = x.c.k === "GYN" || x.c.k === "CSec" ? null : x.mark;
+    if (lead !== null && ev.length && ev.some(v => v !== (lead || "")) && (lead || ev.length)) {
+      const parts = [`組長 ${lead || "空白"}`]; if (x.self) parts.push(`自評 ${x.self}`); if (x.peer) parts.push(`他評 ${x.peer}`);
+      if (new Set([lead || "", ...ev]).size > 1) advice.push(`<b>${esc(x.c.label)}</b>：評核不一致（${parts.join("／")}）→ 面談時確認。`);
+    }
+  }
+  const cnt = {}; for (const x of rows) cnt[x.lv] = (cnt[x.lv] || 0) + 1;
+  return { r, p, rows, advice, cnt, st: rowStats(r) };
+}
+function pmCard(P, hidePrint){
+  const { r, p, rows, advice, cnt, st } = P; const M = S.model;
+  let h = `<div class="pmcard ${hidePrint?"hide-print":""}" id="pm-${esc(r.key)}">
+    <div class="row" style="align-items:baseline"><h3>🧩 ${esc(r.name)} 個人能力矩陣</h3><span class="muted" style="font-size:12.5px">${r.eid?"員編 "+esc(r.eid)+"・":""}班別 ${esc(r.shift||"—")}${isPT(r)?"（兼職）":""}${r.leave?"・留停":""}</span><span class="spacer"></span><span class="muted" style="font-size:12px">製表 ${dStr(todayInt())}${M.rows?`・手術資料 ${dStr(M.minD)} ～ ${dStr(M.maxD)}`:"・尚未匯入手術資料"}</span></div>
+    <div class="row" style="margin:10px 0 12px;gap:8px">
+      <span class="pill p-H">畢業科別 ${st.grad}/${GRAD_N}</span><span class="pill p-H">進度 ${pct(st.prog)}</span><span class="pill p-H">值班科 ${pct(st.duty)}</span>
+      ${["A","B","C","D","E"].filter(l => cnt[l]).map(l => lvTag(l, `${LV[l].t} ${cnt[l]}`)).join(" ")}
+      ${p ? `<span class="pill p-gray">手術紀錄 ${fmtN(p.cases)} 台・${fmtN(p.workDays)} 天</span>` : (M.rows ? `<span class="pill p-gray">手術資料裡找不到此人</span>` : "")}</div>
+    <div class="tw"><table><thead><tr><th>科別</th><th style="text-align:center">盤點表</th><th style="text-align:center">自評</th><th style="text-align:center">他評</th><th class="num">手術案件</th><th>必訓進度</th><th>最近上刀</th><th>綜合</th></tr></thead><tbody>`;
+  let lastG = null;
+  for (const x of rows){
+    const g = x.c.g !== lastG ? x.c.g : ""; lastG = x.c.g;
+    const mk = v => v === null ? '<span class="muted">—</span>' : v ? `<span class="lv ${""}" style="${v==="V"?"background:#d1fae5;color:#065f46":v==="▲"?"background:#fef3c7;color:#b45309":"background:#f1f5f9"}">${esc(v)}</span>` : '<span class="muted">·</span>';
+    const d = x.d;
+    h += `<tr><td>${g && g !== x.c.label ? `<span class="muted" style="font-size:11px">${esc(g)}</span> ` : ""}<b>${esc(x.c.label)}</b>${x.c.duty?' <span class="pill p-H" style="font-size:10px">值班科</span>':""}</td>
+      <td style="text-align:center">${mk(x.mark)}</td><td style="text-align:center">${mk(x.self)}</td><td style="text-align:center">${mk(x.peer)}</td>
+      <td class="num">${d ? (d.cases || '<span class="muted">0</span>') : '<span class="muted">—</span>'}</td>
+      <td>${d && d.cases ? `<div class="row" style="gap:6px;flex-wrap:nowrap"><div class="bar" style="min-width:70px;width:70px"><i style="width:${Math.round(d.progress*100)}%;background:${d.ok?"var(--ind)":"var(--lrn)"}"></i></div>${Math.round(d.progress*100)}%${d.ok?" ✓":""}</div>` : '<span class="muted">—</span>'}</td>
+      <td>${d && d.last ? dStr(d.last) : '<span class="muted">—</span>'}</td><td>${lvTag(x.lv)}</td></tr>`;
+  }
+  h += `</tbody></table></div>`;
+  h += `<h4 style="margin:14px 0 4px;font-size:13.5px">📌 建議</h4>${advice.length ? `<ul class="advice" style="margin:0;padding-left:20px">${advice.map(a => `<li>${a}</li>`).join("")}</ul>` : `<p class="muted" style="margin:4px 0;font-size:13px">盤點表、手術紀錄與自評／他評一致，沒有需要特別注意的項目。</p>`}`;
+  h += `</div>`;
+  return h;
+}
+function renderPM(){
+  const el = $("#v-pm"); const M = S.model;
+  const list = rosterSorted().filter(r => !r.leave || S.ui.pmLeave);
+  let h = `<div class="card"><div class="row"><h2 style="margin:0">🧩 個人能力矩陣</h2><span class="spacer"></span>
+      ${canPrint()?`<button class="sm" onclick="printPM(false)">🖨 列印目前這位</button><button class="sm" onclick="printPM(true)">🖨 列印全部（一人一頁）</button>`:""}</div>
+    <p class="sub" style="margin-top:8px">把 <b>能力盤點表</b>（組長評核）、<b>手術紀錄</b>（實際上刀）和 <b>自評／他評</b> 綜合成每個人一張矩陣。綜合等級：</p>
+    <div class="legend" style="margin-bottom:12px">${Object.keys(LV).map(l => `<span>${lvTag(l, LV[l].s || "　")} ${esc(LV[l].t)}<span class="muted">（${esc(LV[l].d)}）</span></span>`).join("")}</div>`;
+  if (!list.length){ el.innerHTML = h + `<div class="banner b-info">請先到 <a class="lnk" onclick="go('roster')">📋 能力盤點表</a> 匯入或加入人員。</div></div>`; return; }
+  if (!M.rows) h += `<div class="banner b-warn">還沒有匯入手術資料，所以只能看到盤點表與自評／他評。到 <a class="lnk" onclick="go('data')">📂 資料與設定</a> 匯入手術資料後，就會加入實際上刀的紀錄。</div>`;
+  const Ps = list.map(pmPerson);
+  // 全員總覽
+  h += `<div class="tw"><table class="pmgrid"><thead><tr><th>姓名</th>${COLS.map(c => `<th class="cl" style="text-align:center;font-size:11.5px">${esc(c.label)}</th>`).join("")}<th class="num">可評核升 V</th><th class="num">建議</th></tr></thead><tbody>`;
+  for (const P of Ps){
+    const kq = esc(jsq(P.r.key));
+    h += `<tr style="${S.ui.pmSel===P.r.key?"outline:2px solid #7c3aed":""}"><td style="white-space:nowrap"><a class="lnk" onclick="selPM('${kq}')">${esc(P.r.name)}</a></td>`;
+    for (const x of P.rows){ const L = LV[x.lv]; h += `<td class="lvc" style="background:${L.bg};color:${L.fg}" title="${esc(P.r.name)}・${esc(x.c.label)}：${esc(L.t)}${x.d?`｜手術 ${x.d.cases} 台`:""}" onclick="selPM('${kq}')">${esc(L.s)}</td>`; }
+    h += `<td class="num">${P.cnt.C ? `<b style="color:#2563eb">${P.cnt.C}</b>` : '<span class="muted">0</span>'}</td><td class="num">${P.advice.length || '<span class="muted">0</span>'}</td></tr>`;
+  }
+  h += `</tbody></table></div>
+    <div class="row noprint" style="margin-top:14px"><label style="font-size:13px">看個人：</label>
+      <select onchange="selPM(this.value)">${Ps.map(P => `<option value="${esc(P.r.key)}" ${S.ui.pmSel===P.r.key?"selected":""}>${esc(P.r.name)}</option>`).join("")}</select>
+      <button class="sm" onclick="stepPM(-1)">◀ 上一位</button><button class="sm" onclick="stepPM(1)">下一位 ▶</button>
+      <label style="font-size:12.5px"><input type="checkbox" ${S.ui.pmLeave?"checked":""} onchange="S.ui.pmLeave=this.checked;render()"> 包含留停人員</label></div></div>`;
+  if (!S.ui.pmSel || !Ps.find(P => P.r.key === S.ui.pmSel)) S.ui.pmSel = Ps[0].r.key;
+  for (const P of Ps) h += `<div class="${P.r.key === S.ui.pmSel || S.ui.pmPrintAll ? "" : "hidden"}">${pmCard(P, false)}</div>`;
+  el.innerHTML = h;
+}
+function selPM(key){ S.ui.pmSel = key; render(); const n = document.getElementById("pm-" + key); if (n) n.scrollIntoView({ behavior: "smooth", block: "start" }); }
+function stepPM(d){ const L = rosterSorted().filter(r => !r.leave || S.ui.pmLeave); const i = L.findIndex(r => r.key === S.ui.pmSel); const n = L[(i + d + L.length) % L.length]; if (n) selPM(n.key); }
+function printPM(all){
+  S.ui.pmPrintAll = all; render();
+  document.body.classList.add("print-pm");
+  setTimeout(() => { window.print(); S.ui.pmPrintAll = false; document.body.classList.remove("print-pm"); render(); }, 100);
+}
+
+/* ---------- 能力盤點表頁 ---------- */
+function colGroups(){ const g = []; for (const c of COLS){ const l = g[g.length-1]; if (l && l[0] === c.g) l[1]++; else g.push([c.g, 1]); } return g; }
+function renderRoster(){
+  const el = $("#v-roster"); const R = S.roster; const M = S.model;
+  const list = rosterSorted(); const act = list.filter(isActive);
+  let h = `<div class="card"><div class="row"><h2 style="margin:0">📋 外科部 手術專責護理師 能力盤點表</h2><span class="spacer"></span>
+      <button class="sm" onclick="document.getElementById('rfile').click()">📥 匯入 Excel</button>
+      <button class="sm" onclick="exportRosterXlsx()">⬇ 匯出 Excel</button>
+      ${canPrint()?`<button class="sm" onclick="window.print()">🖨 列印</button>`:""}
+      <input type="file" id="rfile" class="hidden" accept=".xls,.xlsx" onchange="importRosterFile(this.files[0]);this.value=''"></div>
+    <div class="row" style="margin:12px 0 8px;font-size:13px;gap:18px">
+      <label>編制：<input type="number" min="0" value="${R.quota ?? ""}" style="width:64px" onchange="setQuota(this.value)"></label>
+      <span>現有：<b>${act.length}</b></span><span>兼職：<b>${list.filter(r=>isPT(r)&&!r.leave).length}</b></span><span>留停：<b>${list.filter(r=>r.leave).length}</b></span>
+      <span>製表日期：<b>${dStr(todayInt()).replace(/-/g,"/")}</b></span></div>
+    <p class="sub noprint">點格子切換：空白 → ▲ 訓練中 → V 完訓 → 空白。「畢業科別」數 V 的科數（共 ${GRAD_N} 科，不含 Heart 與達文西）；「進度」= 畢業科別 ÷ ${GRAD_N}；「值班科」= ${COLS.filter(c=>c.duty).map(c=>c.label).join("、")} 這 ${DUTY_N} 科裡 V 的比例。點姓名看手術紀錄和三方比對，按 ⋯ 改班別、留停或移除。</p>`;
+  if (!list.length) h += `<div class="banner b-info">盤點表還是空的。按右上「📥 匯入 Excel」選你們的「人員科別科歷程及自評他評表」，三張工作表（組長評核、他評、自評）會一起匯入。也可以從下面手動加人。</div>`;
+  else {
+    h += `<div class="tw"><table class="roster"><thead><tr><th rowspan="2">編號</th><th rowspan="2">班別</th><th rowspan="2">姓名</th><th rowspan="2">員編</th><th colspan="3" style="text-align:center">學習狀態<br><span style="font-weight:400;font-size:11px">（不含 Heart 與 DVC）</span></th>${colGroups().map(([g,n]) => `<th colspan="${n}" class="grp">${esc(g)}</th>`).join("")}<th rowspan="2" class="noprint"></th></tr>
+      <tr><th class="num">畢業科別</th><th class="num">進度</th><th class="num">值班科</th>${COLS.map(c=>`<th class="cl">${esc(c.label)}</th>`).join("")}</tr></thead><tbody>`;
+    let i = 0;
+    for (const r of list){
+      const st = rowStats(r); const kq = esc(jsq(r.key));
+      h += `<tr class="${r.leave?"leave":""}"><td class="muted">${r.leave ? "" : ++i}</td>
+        <td><input class="shift" value="${esc(r.shift||"")}" list="shiftOpts" onchange="setRosterField('${kq}','shift',this.value)"></td>
+        <td style="white-space:nowrap"><a class="lnk" onclick="openRosterPerson('${kq}')">${esc(r.name)}</a>${r.leave?` <span class="pill p-gray">留停${r.note?"・"+esc(r.note):""}</span>`:""}${isPT(r)&&!r.leave?' <span class="pill t2">兼職</span>':""}${!r.leave && !M.byRk[r.key] && M.rows ? ' <span class="pill p-gray" title="手術資料裡找不到這個員編／姓名">無手術紀錄</span>' : ""}</td>
+        <td>${esc(r.eid||"")}</td><td class="num"><b>${st.grad}</b></td><td class="num">${pct(st.prog)}</td><td class="num">${pct(st.duty)}</td>`;
+      for (const c of COLS){ const v = (r.cols||{})[c.k] || ""; h += `<td class="mk ${mkCls(v)}" onclick="cycleMark('cols','${kq}','${c.k}')" title="${esc(r.name)}・${esc(c.label)}">${esc(v)}</td>`; }
+      h += `<td class="noprint"><button class="sm" title="編輯" onclick="rosterRowMenu('${kq}')">⋯</button></td></tr>`;
+    }
+    h += `<tr class="foot"><td colspan="4">完訓人數（現有 ${act.length} 人）</td><td></td><td></td><td></td>`;
+    for (const c of COLS){ const n = act.filter(r => (r.cols||{})[c.k] === "V").length; h += `<td>${n}<br><span class="muted" style="font-weight:400">${act.length ? pct(n/act.length) : "—"}</span></td>`; }
+    h += `<td class="noprint"></td></tr></tbody></table></div>
+      <div class="legend" style="margin-top:10px"><span><i style="background:#d1fae5"></i>V 完訓</span><span><i style="background:#fef3c7"></i>▲ 訓練中</span><span><i style="background:#fff;border:1px solid #e2e8f0"></i>空白 = 未訓練</span></div>`;
+  }
+  h += `<datalist id="shiftOpts"><option>D</option><option>E</option><option>N</option><option>N+E</option><option>PT</option></datalist></div>`;
+  // 加人
+  const others = M.people.filter(p => !p.rk && p.cases > 0 && !p.hidden);
+  h += `<div class="card noprint"><h2>加入人員</h2>
+    <form class="row" style="margin:8px 0 12px" onsubmit="event.preventDefault();addRosterManual(this);this.reset()">
+      <input name="name" placeholder="姓名" required style="width:110px"><input name="eid" placeholder="員編" style="width:90px"><input name="shift" placeholder="班別" list="shiftOpts" style="width:70px">
+      <button class="primary" type="submit">＋ 加入</button></form>`;
+  if (others.length) h += `<p class="sub">手術資料裡有、但還不在盤點表的專責（${others.length} 人）：</p><div class="row" style="gap:6px">${others.map(p => `<button class="sm" onclick="addToRoster('${esc(jsq(p.name))}')">＋ ${esc(p.dname)}${p.eid?` <span class="muted">${esc(p.eid)}</span>`:""}（${p.cases}）</button>`).join("")}</div>`;
+  h += `</div>`;
+  el.innerHTML = h;
+}
+
+/* ---------- 自評／他評頁 ---------- */
+function renderEval(){
+  const el = $("#v-eval"); const R = S.roster; const list = rosterSorted(); const mode = S.ui.evalMode || "self";
+  let h = `<div class="card"><div class="row"><h2 style="margin:0">📝 人員科別歷程：自評／他評</h2><span class="spacer"></span>
+      <button class="sm" onclick="document.getElementById('rfile2').click()">📥 匯入 Excel</button><button class="sm" onclick="exportRosterXlsx()">⬇ 匯出 Excel</button>
+      ${canPrint()?`<button class="sm" onclick="window.print()">🖨 列印</button>`:""}
+      <input type="file" id="rfile2" class="hidden" accept=".xls,.xlsx" onchange="importRosterFile(this.files[0]);this.value=''"></div>
+    <div class="subnav noprint" style="margin-top:12px">
+      <button class="${mode==="self"?"on":""}" onclick="S.ui.evalMode='self';render()">自評</button>
+      <button class="${mode==="peer"?"on":""}" onclick="S.ui.evalMode='peer';render()">他評</button>
+      <button class="${mode==="cmp"?"on":""}" onclick="S.ui.evalMode='cmp';render()">三方比對（組長／自評／他評）</button></div>`;
+  if (!list.length){ el.innerHTML = h + `<div class="banner b-info">請先到 <a class="lnk" onclick="go('roster')">📋 能力盤點表</a> 匯入或加入人員。</div></div>`; return; }
+  if (mode === "self" || mode === "peer"){
+    const kind = mode, dk = mode === "self" ? "selfDate" : "peerDate";
+    h += `<div class="row" style="margin-bottom:8px;font-size:13px"><b>人員科別歷程・${mode==="self"?"自評":"他評"}</b><span class="spacer"></span><label>填寫日期 <input type="date" value="${esc(R[dk]||"")}" onchange="setEvalDate('${dk}',this.value)"></label></div>
+      <p class="sub noprint">點格子切換：空白 → ▲ 訓練中 → V 可獨立 → 空白。</p>
+      <div class="tw"><table class="roster"><thead><tr><th>#</th><th>員編</th><th>姓名</th>${EVAL_COLS.map(e=>`<th class="cl">${esc(e.k)}</th>`).join("")}<th class="num">V 數</th></tr></thead><tbody>`;
+    let i = 0;
+    for (const r of list){
+      const kq = esc(jsq(r.key)); const m = r[kind] || {};
+      h += `<tr class="${r.leave?"leave":""}"><td class="muted">${++i}</td><td>${esc(r.eid||"")}</td><td style="white-space:nowrap"><a class="lnk" onclick="openRosterPerson('${kq}')">${esc(r.name)}</a>${isPT(r)?' <span class="muted">(兼職)</span>':""}${r.leave?` <span class="muted">(${esc(r.note||"留停")})</span>`:""}</td>`;
+      for (const e of EVAL_COLS){ const v = m[e.k] || ""; h += `<td class="mk ${mkCls(v)}" onclick="cycleMark('${kind}','${kq}','${esc(jsq(e.k))}')">${esc(v)}</td>`; }
+      h += `<td class="num">${EVAL_COLS.filter(e => m[e.k] === "V").length}</td></tr>`;
+    }
+    h += `</tbody></table></div>`;
+  } else {
+    let nDiff = 0;
+    h += `<p class="sub">每一格依序是 <b>組長／自評／他評</b>（— = 空白）。三者有填、但不一致的格子標紅，方便面談時討論。組長欄位由盤點表換算：婦產科 = 婦科手術 + C/S 都 V 才算 V；心外 = 周邊血管；open heart = Heart。</p>
+      <div class="tw"><table class="roster"><thead><tr><th>姓名</th>${EVAL_COLS.map(e=>`<th class="cl">${esc(e.k)}</th>`).join("")}<th class="num">不一致</th></tr></thead><tbody>`;
+    for (const r of list){
+      const kq = esc(jsq(r.key)); let n = 0;
+      h += `<tr class="${r.leave?"leave":""}"><td style="white-space:nowrap"><a class="lnk" onclick="openRosterPerson('${kq}')">${esc(r.name)}</a></td>`;
+      for (const e of EVAL_COLS){
+        const a = leaderEval(r, e) || "—", b = (r.self||{})[e.k] || "—", c = (r.peer||{})[e.k] || "—";
+        const d = evalDiff(r, e); if (d) n++;
+        h += `<td class="cmp" style="text-align:center;white-space:nowrap;${d?"background:#fee2e2;color:#991b1b;font-weight:700":""}">${esc(a)}/${esc(b)}/${esc(c)}</td>`;
+      }
+      nDiff += n;
+      h += `<td class="num">${n ? `<b style="color:#dc2626">${n}</b>` : '<span class="muted">0</span>'}</td></tr>`;
+    }
+    h += `</tbody></table></div><p class="sub" style="margin-top:8px">共 ${nDiff} 格不一致。</p>`;
+  }
+  h += `</div>`;
+  el.innerHTML = h;
+}
+
+/* ---------- 匯入／匯出 你們的 Excel ---------- */
+function cellTxt(v){ return String(v ?? "").replace(/[\s　]+/g, "").trim(); }
+const COL_ALIASES = { GS: ["GS"], CRS: ["CRS"], CS: ["CS"], BS: ["乳外","乳房外科","BS"], NS: ["NS","神經外科"], Ortho: ["ORTHO","骨科"], GU: ["GU","泌尿科"], GYN: ["婦科手術","婦科"], CSec: ["C/S","CS剖腹","剖腹產"], PS: ["PS","整外"], OS: ["OS","口外"], Ped: ["小兒外科","PED"], PV: ["周邊血管","PV"], Heart: ["HEART","OPENHEART"], DVC: ["達文西","DVC"] };
+function matchCol(label){ const t = cellTxt(label).toUpperCase(); if (!t) return null; for (const k in COL_ALIASES) if (COL_ALIASES[k].some(a => a.toUpperCase() === t)) return k; return null; }
+function cleanPersonName(raw){
+  let s = String(raw ?? "").trim(); let note = "", pt = false, leave = false;
+  const lines = s.split(/[\r\n]+/).map(x => x.trim()).filter(Boolean); s = lines.shift() || "";
+  const rest = lines.join(" ");
+  s = s.replace(/[(（]([^)）]*)[)）]/g, (m, x) => { if (/兼職|PT/i.test(x)) pt = true; else note = note ? note + " " + x : x; return ""; }).trim();
+  for (const m of rest.matchAll(/[(（]?([^()（）]+)[)）]?/g)) { const x = m[1].trim(); if (!x) continue; if (/兼職|PT/i.test(x)) pt = true; else note = note ? note + " " + x : x; }
+  if (/假|留停|育嬰|停薪/.test(note)) leave = true;
+  return { name: s, note, pt, leave };
+}
+function parseLeaderSheet(aoa){
+  // 找含「姓名」「員編」的表頭列，下一列是子欄位
+  let hr = -1;
+  for (let i = 0; i < Math.min(12, aoa.length); i++){ const row = aoa[i].map(cellTxt); if (row.includes("姓名") && row.includes("員編")) { hr = i; break; } }
+  if (hr < 0) return null;
+  const A = aoa[hr].map(cellTxt), B = (aoa[hr+1] || []).map(cellTxt);
+  const colIdx = {};
+  for (let j = 0; j < Math.max(A.length, B.length); j++){ const k = matchCol(B[j]) || matchCol(A[j]); if (k && colIdx[k] === undefined) colIdx[k] = j; }
+  if (Object.keys(colIdx).length < 5 || (colIdx.GS === undefined && !A.concat(B).some(x => /畢業科別|學習狀態/.test(x)))) return null;
+  const iName = A.indexOf("姓名"), iEid = A.indexOf("員編"), iShift = A.indexOf("班別");
+  let quota = null;
+  for (let i = 0; i < hr; i++) for (let j = 0; j < aoa[i].length; j++) if (/編制/.test(cellTxt(aoa[i][j]))) { for (let k = j+1; k < aoa[i].length; k++){ const n = parseInt(cellTxt(aoa[i][k]), 10); if (!isNaN(n)) { quota = n; break; } } }
+  const people = [];
+  for (let i = hr + 2; i < aoa.length; i++){
+    const row = aoa[i]; const rawName = row[iName]; const joined = row.map(cellTxt).join("");
+    if (/完訓/.test(joined) && !cellTxt(rawName)) break;
+    if (!cellTxt(rawName)) continue;
+    const nm = cleanPersonName(rawName);
+    const cols = {}; for (const k in colIdx){ const v = normMark(row[colIdx[k]]); if (v) cols[k] = v; }
+    const shift = iShift >= 0 ? cellTxt(row[iShift]).replace(/Ｄ/g,"D").replace(/Ｅ/g,"E").replace(/Ｎ/g,"N").replace(/＋/g,"+") : "";
+    people.push({ name: nm.name, eid: cellTxt(row[iEid]).replace(/\D/g, ""), shift: nm.pt && !shift ? "PT" : shift, leave: nm.leave, note: nm.note, cols });
+  }
+  return { quota, people, ncols: Object.keys(colIdx).length };
+}
+function parseEvalSheet(aoa){
+  let hr = -1;
+  for (let i = 0; i < Math.min(12, aoa.length); i++){ const row = aoa[i].map(cellTxt); if (row.includes("姓名") && row.includes("員編") && row.some(x => /外科|骨科|泌尿/.test(x))) { hr = i; break; } }
+  if (hr < 0) return null;
+  const A = aoa[hr].map(cellTxt); const iName = A.indexOf("姓名"), iEid = A.indexOf("員編");
+  const idx = {}; for (const e of EVAL_COLS){ const j = A.findIndex(x => x.toUpperCase() === cellTxt(e.k).toUpperCase()); if (j >= 0) idx[e.k] = j; }
+  let date = "";
+  for (let i = 0; i < hr; i++) for (const c of aoa[i]){ const m = /填寫日期[:：]?\s*([0-9]{2,4}[\/.\-年][0-9]{1,2}[\/.\-月][0-9]{1,2})/.exec(String(c)); if (m){ const d = parseDate(m[1]); if (d) date = dStr(d); } }
+  const people = [];
+  for (let i = hr + 1; i < aoa.length; i++){
+    const row = aoa[i]; if (!cellTxt(row[iName])) continue;
+    const nm = cleanPersonName(row[iName]); const vals = {};
+    for (const k in idx){ const v = normMark(row[idx[k]]); if (v) vals[k] = v; }
+    people.push({ name: nm.name, eid: cellTxt(row[iEid]).replace(/\D/g, ""), pt: nm.pt, leave: nm.leave, note: nm.note, vals });
+  }
+  return { date, people };
+}
+async function importRosterFile(file){
+  if (!file) return;
+  try {
+    if (typeof XLSX === "undefined") throw new Error("試算表讀取元件沒有載入，請重新整理頁面再試。");
+    const wb = XLSX.read(await file.arrayBuffer(), { type: "array" });
+    const res = detectRoster(wb); if (!res) throw new Error("這個檔案裡找不到能力盤點表或自評／他評表（需要有「姓名」「員編」和科別欄位）。");
+    res.file = file.name; S.ui.rosterPending = res; showRosterPreview();
+  } catch (e) { toast("❌ " + (e.message || e), 6000); }
+}
+function detectRoster(wb){
+  let leader = null, self = null, peer = null;
+  for (const sn of wb.SheetNames){
+    const aoa = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, defval: "", raw: false });
+    const title = sn + " " + aoa.slice(0, 3).map(r => r.join(" ")).join(" ");
+    if (!leader){ const L = parseLeaderSheet(aoa); if (L && L.people.length){ leader = { sheet: sn, ...L }; continue; } }
+    const E = parseEvalSheet(aoa);
+    if (E){ if (/他評/.test(sn) && !peer) peer = { sheet: sn, ...E }; else if (/自評/.test(sn) && !self) self = { sheet: sn, ...E }; else if (/他評/.test(title) && !peer) peer = { sheet: sn, ...E }; else if (!self) self = { sheet: sn, ...E }; }
+  }
+  if (!leader && !self && !peer) return null;
+  return { leader, self, peer };
+}
+function showRosterPreview(){
+  const P = S.ui.rosterPending; if (!P) return;
+  const cnt = E => E ? E.people.reduce((a, p) => a + Object.keys(p.vals).length, 0) : 0;
+  const has = Object.keys(S.roster.people || {}).length;
+  openModal(`<div class="mh"><h3>📥 匯入：${esc(P.file)}</h3><span class="spacer"></span><button onclick="S.ui.rosterPending=null;closeModal()">✕</button></div><div class="mb">
+    <ul style="line-height:1.9;margin:0 0 10px;padding-left:20px;font-size:13px">
+      <li>組長能力評核表：${P.leader ? `工作表「${esc(P.leader.sheet)}」，<b>${P.leader.people.length}</b> 人、${P.leader.ncols} 個科別欄位${P.leader.quota!=null?`、編制 ${P.leader.quota}`:""}` : '<span class="muted">沒找到</span>'}</li>
+      <li>自評：${P.self ? `工作表「${esc(P.self.sheet)}」，${P.self.people.length} 人，已填 ${cnt(P.self)} 格` : '<span class="muted">沒找到</span>'}</li>
+      <li>他評：${P.peer ? `工作表「${esc(P.peer.sheet)}」，${P.peer.people.length} 人，已填 ${cnt(P.peer)} 格` : '<span class="muted">沒找到</span>'}</li>
+    </ul>
+    ${P.leader ? `<div class="tw" style="max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:10px"><table class="roster"><thead><tr><th>班別</th><th>姓名</th><th>員編</th><th class="num">畢業科別</th></tr></thead><tbody>${P.leader.people.map(p => `<tr><td>${esc(p.shift)}</td><td>${esc(p.name)}${p.leave?" <span class=\"pill p-gray\">留停</span>":""}</td><td>${esc(p.eid)}</td><td class="num">${rowStats(p).grad}</td></tr>`).join("")}</tbody></table></div>` : ""}
+    <p class="sub" style="margin-top:12px">${has ? `目前盤點表已有 ${has} 人。以<b>員編</b>對應同一個人：檔案裡有的欄位會<b>覆蓋</b>目前的勾選，檔案裡沒有的人會保留。` : "匯入後可以直接在網頁上修改。"}自評／他評的空白格不會覆蓋已經填好的內容。</p>
+    <div class="row"><button class="primary" onclick="commitRosterImport()">確認匯入</button><button onclick="S.ui.rosterPending=null;closeModal()">取消</button></div></div>`);
+  S.ui.modalKind = "rimport";
+}
+function commitRosterImport(){
+  const P = S.ui.rosterPending; if (!P) return; S.ui.rosterPending = null;
+  const prev = cloneRoster(); const RP = S.roster.people;
+  const findKey = (eid, name) => { for (const k in RP){ const r = RP[k]; if ((eid && r.eid === eid) || (!eid && r.name === name)) return k; } for (const k in RP) if (RP[k].name === name) return k; return null; };
+  let order = Math.max(0, ...Object.values(RP).map(r => r.order || 0));
+  const upsert = (src) => {
+    let k = findKey(src.eid, src.name);
+    if (!k){ k = newRosterKey(src.eid, src.name); RP[k] = { name: src.name, eid: src.eid, shift: "", leave: false, note: "", order: ++order, cols: {}, self: {}, peer: {} }; }
+    return k;
+  };
+  if (P.leader){
+    if (P.leader.quota != null) S.roster.quota = P.leader.quota;
+    P.leader.people.forEach((src, i) => { const k = upsert(src); const r = RP[k]; r.name = src.name || r.name; r.eid = src.eid || r.eid; r.shift = src.shift || r.shift; r.cols = { ...src.cols }; r.order = i + 1; if (src.leave) { r.leave = true; r.note = src.note || r.note; } });
+  }
+  for (const [kind, E] of [["self", P.self], ["peer", P.peer]]){
+    if (!E) continue;
+    if (E.date) S.roster[kind === "self" ? "selfDate" : "peerDate"] = E.date;
+    for (const src of E.people){
+      const k = upsert(src); const r = RP[k];
+      if (src.pt && !r.shift) r.shift = "PT";
+      if (src.leave){ r.leave = true; if (src.note) r.note = src.note; }
+      r[kind] = { ...(r[kind] || {}), ...src.vals };
+    }
+  }
+  closeModal(); render(); rosterChanged(prev);
+  toast(`✅ 已匯入盤點表（${Object.keys(RP).length} 人）`, 4000);
+}
+async function exportRosterXlsx(){
+  if (typeof XLSX === "undefined"){ toast("試算表元件沒有載入，請重新整理再試"); return; }
+  const R = S.roster; const list = rosterSorted(); const act = list.filter(isActive);
+  const today = dStr(todayInt()).replace(/-/g, "/");
+  const nC = COLS.length, off = 7;
+  const r0 = Array(off + nC).fill(""); r0[1] = "外科部 手術專責護理師 能力盤點表";
+  const tail = ["編制：", R.quota ?? "", "現有：", act.length, "留停：", list.filter(r=>r.leave).length, "製表日期：", today];
+  tail.forEach((v, i) => r0[off + nC - tail.length + i] = v);
+  const r1 = ["", "班別", "姓名", "員編", "學習狀態(不含Heart與DVC)", "", ""], r2 = ["編號", "", "", "", "畢業科別", "進度", "值班科"];
+  const merges = [{ s:{r:1,c:4}, e:{r:1,c:6} }];
+  let c0 = off; for (const [g, n] of colGroups()){ const cs = COLS.slice(c0 - off, c0 - off + n); r1.push(g, ...Array(n-1).fill("")); cs.forEach(c => r2.push(c.label === g ? "" : c.label)); if (n > 1) merges.push({ s:{r:1,c:c0}, e:{r:1,c:c0+n-1} }); c0 += n; }
+  const rows = [r0, r1, r2]; let i = 0;
+  for (const r of list){
+    const st = rowStats(r);
+    rows.push([r.leave ? "" : String(++i), r.shift || "", r.name + (r.leave ? `（留停${r.note?" "+r.note:""}）` : ""), r.eid || "", st.grad, pct(st.prog), pct(st.duty), ...COLS.map(c => (r.cols||{})[c.k] || "")]);
+  }
+  rows.push(["", "完訓人數：", "", "", "", "", "", ...COLS.map(c => { const n = act.filter(r => (r.cols||{})[c.k] === "V").length; return act.length ? `${n}（${pct(n/act.length)}）` : ""; })]);
+  const ws1 = XLSX.utils.aoa_to_sheet(rows); ws1["!merges"] = merges; ws1["!cols"] = [{wch:5},{wch:6},{wch:16},{wch:8},{wch:9},{wch:7},{wch:7}, ...COLS.map(() => ({wch:8}))];
+  const evalSheet = (kind, title, date) => {
+    const a = [["", `姓名:           員編:                到職日期:                  填寫日期: ${date || ""}`], ["", title], ["", "員編", "姓名", ...EVAL_COLS.map(e => e.k)]];
+    list.forEach((r, j) => a.push([String(j+1), r.eid || "", r.name + (isPT(r) ? "(兼職)" : "") + (r.leave ? `\n(${r.note || "留停"})` : ""), ...EVAL_COLS.map(e => (r[kind]||{})[e.k] || "")]));
+    const ws = XLSX.utils.aoa_to_sheet(a); ws["!cols"] = [{wch:4},{wch:8},{wch:14}, ...EVAL_COLS.map(() => ({wch:9}))]; return ws;
+  };
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws1, "組長進行的能力評核表");
+  XLSX.utils.book_append_sheet(wb, evalSheet("peer", "人員科別歷程・他評", R.peerDate), "他評");
+  XLSX.utils.book_append_sheet(wb, evalSheet("self", "人員科別歷程・自評", R.selfDate), "自評");
+  const out = XLSX.write(wb, { bookType: "xlsx", type: "array" });
+  const ok = await saveFile(`人員科別科歷程及自評他評表_${dStr(todayInt())}.xlsx`, new Blob([out], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));
+  if (!ok) toast("這個檢視不允許下載檔案。請用 GitHub 版或下載後的 HTML 開啟再匯出。", 6000);
+}
+
+/* ---------- export ---------- */
+async function exportMatrix(){
+  const M = S.model; const depts = M.depts.filter(d => d.eligible);
+  const ppl = sortedPeople(M.visible.filter(p => p.cases > 0 || p.manual), S.ui.matrixSort);
+  const q = v => { v = String(v ?? ""); return /[",\n]/.test(v) ? `"${v.replace(/"/g,'""')}"` : v; };
+  const lines = [["員編","姓名","到職日","畢業科別", ...depts.map(d => d.name)].map(q).join(",")];
+  for (const p of ppl) lines.push([p.eid, p.dname, p.hire, p.grad ?? "", ...depts.map(d => { const k = p.skills[d.name]; return !k ? "" : `${STATUS[k.status][0]}｜案件 ${k.cases}｜手術紀錄${k.auto==="ok"?"已達門檻":"必訓 "+Math.round(k.progress*100)+"%"}`; })].map(q).join(","));
+  const csv = String.fromCharCode(0xFEFF) + lines.join("\r\n");
+  if (!await saveFile(`專責技能矩陣_${dStr(todayInt())}.csv`, new Blob([csv], { type: "text/csv;charset=utf-8" }))){
+    try { await navigator.clipboard.writeText(csv); toast("已複製 CSV 內容，可直接貼到 Excel"); } catch (e) { toast("無法下載或複製"); }
+  }
+}
+function canPrint(){ try { return window.self === window.top; } catch (e) { return false; } }
+async function saveFile(name, blob){
+  try {
+    if (window.claude && typeof window.claude.use === "function"){
+      const dl = await window.claude.use("downloads");
+      if (dl){ await dl.save({ filename: name, data: blob }); return true; }
+    }
+  } catch (e) { if (e && e.code && /cancel|declin|denied/i.test(e.code)) return true; }
+  if (!canPrint()) return false;
+  try { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000); return true; }
+  catch (e) { return false; }
+}
+
+/* ---------- demo data (虛構) ---------- */
+function loadDemo(){
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const D = {
+    "一般外科": ["Laparoscopic cholecystectomy","Laparoscopic appendectomy","Repair of inguinal hernia","Excision of soft tissue tumor","Laparoscopic hernioplasty","Gastrectomy, subtotal","Colectomy, partial"],
+    "骨科": ["Total knee replacement","Open reduction for fracture of radius, ulna","Total hip replacement","Arthroscopic meniscectomy","Removal of internal fixation","Carpal tunnel release"],
+    "泌尿科": ["Ureteroscopy & removal of ureteral stone","Cystoscopy + retrograde ureteral catheterization","TURP","Transrectal prostate biopsy","PCNL"],
+    "婦產科": ["Cesarean section","Hysteroscopic polypectomy","Laparoscopic adnexectomy","D&C","Laparoscopic hysterectomy"],
+    "胸腔外科": ["Thoracoscopic wedge resection of lung","Thoracoscopic lobectomy","Thoracoscopic decortication","Port-A catheter implantation"],
+    "神經外科": ["Posterior spinal fusion","Diskectomy, lumbar","Diskectomy, cervical","Craniotomy for hematoma"],
+    "心臟血管外科": ["Thrombectomy, venous","Permanent catheter implantation","PTA, simple","AV graft creation","CABG"],
+    "耳鼻喉科": ["Septomeatal plasty","FESS / Pansinusectomy","Tonsillectomy","Myringotomy with ventilation tube"],
+    "整型外科": ["Skin graft","Tenotomy or fasciotomy","Debridement","Local flap"],
+    "直腸外科": ["Hemorrhoidectomy","Anal fistulotomy","Laparoscopic low anterior resection"]
+  };
+  const W = { "一般外科": 6, "骨科": 5, "泌尿科": 3, "婦產科": 3, "胸腔外科": 2, "神經外科": 2, "心臟血管外科": 2, "耳鼻喉科": 1.5, "整型外科": 1, "直腸外科": 1 };
+  const people = [["範例－林雅婷","2016-03-01"],["範例－陳怡君","2018-08-13"],["範例－張書瑜","2019-11-18"],["範例－黃詩涵","2021-08-16"],["範例－吳佳蓉","2022-09-19"],["範例－劉宜蓁","2023-08-07"],["範例－蔡欣妤","2024-01-02"],["範例－鄭品妍","2024-09-02"],["範例－許庭瑄","2025-04-07"],["範例－周以晴","2025-10-07"],["範例－謝語彤","2026-08-03"]];
+  const deptNames = Object.keys(D); const rows = [];
+  const start = Date.UTC(2024,0,2), end = Date.UTC(2026,9,31);
+  people.forEach(([name, hire], pi) => {
+    const prefs = deptNames.filter(() => rnd() < 0.35 + (10 - pi) * 0.05);
+    if (!prefs.length) prefs.push(deptNames[pi % deptNames.length]);
+    const from = Math.max(start, Date.parse(hire));
+    for (let t = from; t <= end; t += 86400000){
+      const wd = new Date(t).getUTCDay(); if (wd === 0 || wd === 6 || rnd() < 0.72) continue;
+      const age = (t - from) / 86400000; const k = Math.min(prefs.length, 1 + Math.floor(age / 160));
+      const pool = prefs.slice(0, k);
+      const dept = pool[Math.floor(rnd()*pool.length)]; const procs = D[dept];
+      const n = 1 + Math.floor(rnd()*2);
+      const dt = new Date(t); const d = dInt(dt.getUTCFullYear(), dt.getUTCMonth()+1, dt.getUTCDate());
+      for (let i = 0; i < n; i++){ const pr = procs[Math.min(procs.length-1, Math.floor(Math.pow(rnd(), 1.8) * procs.length))]; rows.push({ d, dept, proc: pr, np: name }); }
+    }
+  });
+  // pad departments for realistic volume weight
+  const id = "demo";
+  const Dn = [], Pr = [], N = []; const di = {}, pi2 = {}, ni = {};
+  const idx = (m, a, v) => m[v] ?? (m[v] = a.push(v) - 1);
+  const chunk = { imp: id, depts: Dn, procs: Pr, names: N, rows: rows.filter(r => rnd() < Math.min(1, W[r.dept] / 3 + 0.3)).map(r => [r.d, idx(di,Dn,r.dept), idx(pi2,Pr,r.proc), idx(ni,N,r.np)]) };
+  S.memChunks = { "demo-0": chunk };
+  S.memImports = [{ id, file: "範例資料（虛構）", at: new Date().toISOString().slice(0,19), rows: chunk.rows.length, minD: 20240102, maxD: 20261031, chunks: 1, mem: true }];
+  S._realStaff = S.staff; S.staff = {};
+  people.forEach(([name, hire], i) => S.staff["demo" + i] = { name, hire, eid: String(17000 + i*37), hidden: false });
+  S._realSettings = S.settings; S.settings = { ...DEFAULTS };
+  S._realJudg = S.judg; S.judg = {};
+  S._realRoster = S.roster; S.roster = emptyRoster();
+  S.demo = true;
+  compute();
+  // 範例盤點表：依範例手術紀錄填 V / ▲
+  S.model.people.forEach((p, i) => {
+    const cols = {};
+    for (const c of COLS){ const k = c.dept && p.skills[c.dept]; if (k) cols[c.k] = k.auto === "ok" && rnd() < 0.8 ? "V" : "▲"; else if (rnd() < 0.15) cols[c.k] = "V"; }
+    const self = {}, peer = {};
+    S.roster.people["demo" + i] = { name: p.name, eid: p.eid, shift: ["D","E","N","N+E","D"][i % 5], leave: false, note: "", order: i + 1, cols, self, peer };
+    for (const e of EVAL_COLS){ const l = leaderEval({ cols }, e); if (l){ self[e.k] = rnd() < 0.8 ? l : (l === "V" ? "▲" : "V"); if (rnd() < 0.6) peer[e.k] = rnd() < 0.85 ? l : "▲"; } }
+  });
+  go("overview");
+}
+function exitDemo(silent){
+  S.demo = false; S.memChunks = {}; S.memImports = [];
+  if (S._realStaff) S.staff = S._realStaff; if (S._realSettings) S.settings = S._realSettings; if (S._realJudg) S.judg = S._realJudg; if (S._realRoster) S.roster = S._realRoster;
+  if (S.dbState === "local"){ loadLocal().then(() => { if (!silent) render(); }); return; }
+  if (!silent) render();
+}
+
+/* ---------- db ---------- */
+async function dbRetry(fn){
+  try { return await fn(); }
+  catch (e) { if (e && e.code === "unavailable"){ await new Promise(r => setTimeout(r, 600 + Math.random()*800)); return await fn(); } throw e; }
+}
+function handleWriteErr(e){
+  const c = e && e.code;
+  if (c === "invalid_argument"){ S.canWrite = false; toast("❌ 你沒有修改這份資料的權限（需要「參與者」以上的分享權限）", 6000); }
+  else if (c === "quota_exceeded") toast("❌ 資料庫容量已滿，請刪除較舊的匯入記錄後再試", 6000);
+  else if (c === "resource_exhausted") toast("❌ 操作太頻繁，請稍候再試", 5000);
+  else toast("❌ 儲存失敗：" + (e && (e.message || e.code) || e), 6000);
+}
+let renderQueued = false;
+function queueRender(){ if (renderQueued) return; renderQueued = true; requestAnimationFrame(() => { renderQueued = false; render(); }); }
+
+async function initDb(){
+  let db = null;
+  try { db = await claude.use("db"); } catch (e) { db = null; }
+  if (!db){ goLocal(); return; }
+  S.db = db;
+  try { const user = await claude.use("user"); if (user && user.can){ const w = await user.can("data.write"); if (w === false) S.canWrite = false; } } catch (e) {}
+  let pending = 6; const got = new Set();
+  const timer = setTimeout(() => { if (S.dbState === "connecting"){ S.dbState = "slow"; render(); } }, 10000);
+  const done = (key, snap) => {
+    if (snap && snap.metadata && !snap.metadata.fromCache && !got.has(key)){ got.add(key); pending--; }
+    if (pending <= 0 && S.dbState !== "ok"){ clearTimeout(timer); S.dbState = "ok"; }
+    if (!S.demo) queueRender(); else if (pending <= 0) renderHeader();
+  };
+  const fail = e => { clearTimeout(timer); if (S.dbState !== "ok"){ goLocal(); return; } render(); };
+  db.collection("imports").onSnapshot(snap => { S.imports = snap.docs.filter(d => d.exists).map(d => ({ id: d.id, ...d.data() })); done("imports", snap); }, fail);
+  db.collection("records").onSnapshot(snap => { const c = {}; for (const d of snap.docs) if (d.exists) c[d.id] = d.data(); S.chunks = c; done("records", snap); }, fail);
+  db.collection("staff").onSnapshot(snap => { const st = {}; for (const d of snap.docs) if (d.exists) st[d.id] = d.data(); if (S.demo) S._realStaff = st; else S.staff = st; done("staff", snap); }, fail);
+  db.doc("config/roster").onSnapshot(snap => { const v = snap.exists ? (snap.data().r || emptyRoster()) : emptyRoster(); if (S.demo) S._realRoster = v; else if (!rosterPrev) S.roster = v; done("roster", snap); }, fail);
+  db.doc("config/judgments").onSnapshot(snap => { const v = snap.exists ? (snap.data().j || {}) : {}; if (S.demo) S._realJudg = v; else S.judg = v; done("judg", snap); }, fail);
+  db.doc("config/settings").onSnapshot(snap => { const v = snap.exists ? { ...DEFAULTS, ...snap.data() } : { ...DEFAULTS }; if (S.demo) S._realSettings = v; else S.settings = v; done("config", snap); }, fail);
+}
+
+/* ---------- local storage (IndexedDB, 給沒有共用資料庫時用) ---------- */
+S.localOk = false;
+function idb(){
+  return new Promise((res, rej) => {
+    try { const r = indexedDB.open("np-skills", 1); r.onupgradeneeded = () => r.result.createObjectStore("kv"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }
+    catch (e) { rej(e); }
+  });
+}
+async function idbGet(key){ const db = await idb(); return new Promise((res, rej) => { const q = db.transaction("kv").objectStore("kv").get(key); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }); }
+async function idbSet(key, val){ const db = await idb(); return new Promise((res, rej) => { const tx = db.transaction("kv", "readwrite"); tx.objectStore("kv").put(val, key); tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); }); }
+async function loadLocal(){
+  try {
+    const v = await idbGet("state");
+    S.memImports = v?.imports || []; S.memChunks = v?.chunks || {}; S.staff = v?.staff || {}; S.settings = { ...DEFAULTS, ...(v?.settings || {}) }; S.judg = v?.judg || {}; S.roster = v?.roster || emptyRoster();
+    S.localOk = true;
+  } catch (e) { S.localOk = false; }
+}
+async function saveLocal(){
+  if (S.dbState !== "local" || S.demo || !S.localOk) return;
+  try { await idbSet("state", { imports: S.memImports, chunks: S.memChunks, staff: S.staff, settings: S.settings, judg: S.judg, roster: S.roster }); }
+  catch (e) { toast("❌ 無法存到瀏覽器：" + (e && e.message || e), 6000); }
+}
+async function goLocal(){ S.dbState = "local"; S.db = null; await loadLocal(); render(); }
+
+/* ---------- routing ---------- */
+const VIEWS = ["overview","roster","eval","pm","matrix","days","people","data"];
+function go(v){ if (location.hash !== "#"+v) location.hash = v; else { S.view = v; render(); } }
+window.addEventListener("hashchange", () => { const v = location.hash.slice(1); S.view = VIEWS.includes(v) ? v : "overview"; render(); });
+S.view = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "overview";
+render();
+(function waitClaude(t0){
+  if (window.claude && typeof window.claude.use === "function") return initDb();
+  if (Date.now() - t0 > (window.parent !== window ? 6000 : 800)){ goLocal(); return; }
+  setTimeout(() => waitClaude(t0), 150);
+})(Date.now());
+</script>
+</body>
+</html>
